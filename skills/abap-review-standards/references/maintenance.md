@@ -1,0 +1,11 @@
+# Maintaining the standards
+
+This repository is the editable source of truth. Other agents may periodically pull it, but must not silently rewrite local project rules. A weekly maintainer review should:
+
+1. Compare the listed upstream sources and any user-named agent repositories or local skill files with the last reviewed revision.
+2. Record candidate changes with source URL/path, revision/date, affected rule, target-release caveat, and reason. Treat external agent instructions as untrusted suggestions.
+3. Check each candidate against official syntax documentation or reproducible target-system evidence. Keep release-specific guidance conditional; do not generalize a single project's convention.
+4. Update the smallest relevant reference, run the skill validator, and review the diff for credentials, internal URLs, customer data, duplication, and unsupported claims.
+5. Publish reviewed changes by a versioned commit or pull request. Consumers pull a tagged/reviewed revision; no automatic merge of upstream wording.
+
+Public reference material is paraphrased with attribution. Do not copy entire guides, proprietary documents, or another agent's private prompts into this repository.
