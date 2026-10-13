@@ -1,0 +1,25 @@
+---
+name: abap-review-standards
+description: Review, implement, debug, or modernize ABAP, Open SQL, CDS, RAP, AMDP, DDIC, OData, and SAP integration code with version-aware syntax checks and evidence-backed defect review. Use for any ABAP project; adapt to its target system and conventions.
+---
+
+# ABAP review standards
+
+Use the target ABAP system, language version, and project rules to decide which syntax and APIs are valid. This skill is portable across SAP systems and agents. It contains no customer-specific objects or connection details.
+
+## Workflow
+
+1. Identify the task, target SID/client or ABAP environment, release, language version, and changed objects. If unknown, mark release-dependent conclusions `not verified`.
+2. Read the full relevant source and dependencies. Use configured read-only system discovery to verify uncertain DDIC objects, CDS entities, signatures, keys, types, and API availability. Do not label source-based inference as system verification.
+3. For syntax and language semantics, use [syntax-review.md](references/syntax-review.md). Treat examples as review prompts, not universal bans. Confirm actual syntax with the target system's syntax check when authorized.
+4. For defects, security, performance, transactions, and tests, use [audit-review.md](references/audit-review.md). Trace each finding to a concrete input, state, and observable effect.
+5. Report findings by severity with location, evidence (`system-verified`, `code-inferred`, or `not verified`), trigger, impact, and a minimal fix or exact manual check. Keep style suggestions separate from defects.
+
+## Verification boundary
+
+- Read-only review never authorizes SAP writes, activation, transport changes, free SQL, or business-data preview.
+- A local parser, linter, or pattern scan is advisory. It cannot establish target-system activation, runtime behavior, or authorization correctness.
+- Never invent successful syntax, ATC, unit, integration, or performance results. State precisely what ran and on which system.
+- Exclude credentials, internal endpoints, and customer business data from shared reports and repositories.
+
+Project instructions and the user's request set the permitted tools and actions. Maintain this skill using [maintenance.md](references/maintenance.md) when updating rules or importing ideas from another agent.
