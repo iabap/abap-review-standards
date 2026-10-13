@@ -1,6 +1,6 @@
 # ABAP Review Standards
 
-Portable ABAP development and code review skill covering version-aware syntax, semantic correctness, security, transactions, performance, CDS, RAP, and integration code. It contains no customer-specific system facts.
+Portable ABAP engineering and code review skill covering version-aware syntax, implementation guidance, semantic correctness, security, transactions, performance, CDS, RAP, and integration code. It contains no customer-specific system facts.
 
 ## Install
 

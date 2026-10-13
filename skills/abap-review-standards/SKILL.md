@@ -10,10 +10,11 @@ Use the target ABAP system, language version, and project rules to decide which 
 ## Workflow
 
 1. Identify the task, target SID/client or ABAP environment, release, language version, and changed objects. If unknown, mark release-dependent conclusions `not verified`.
-2. Read the full relevant source and dependencies. Use configured read-only system discovery to verify uncertain DDIC objects, CDS entities, signatures, keys, types, and API availability. Do not label source-based inference as system verification.
+2. Read the full relevant source and dependencies. For system-dependent claims, follow [system-grounding.md](references/system-grounding.md). Do not label source-based inference as system verification.
 3. For syntax and language semantics, use [syntax-review.md](references/syntax-review.md). Treat examples as review prompts, not universal bans. Confirm actual syntax with the target system's syntax check when authorized.
-4. For defects, security, performance, transactions, and tests, use [audit-review.md](references/audit-review.md). Trace each finding to a concrete input, state, and observable effect.
-5. Report findings by severity with location, evidence (`system-verified`, `code-inferred`, or `not verified`), trigger, impact, and a minimal fix or exact manual check. Keep style suggestions separate from defects.
+4. For implementation, refactoring, debugging, and maintainability, use [engineering.md](references/engineering.md). For CDS, DCL, RAP, OData, or Fiori Elements work, also use [cds-rap.md](references/cds-rap.md).
+5. For defects, security, performance, transactions, and tests, use [audit-review.md](references/audit-review.md). Trace each finding to a concrete input, state, and observable effect.
+6. Report findings by severity with location, evidence (`system-verified`, `code-inferred`, or `not verified`), trigger, impact, and a minimal fix or exact manual check. Keep style suggestions separate from defects. For changes, report intended behavior, checks actually run, target system, remaining gaps, and rollback path.
 
 ## Verification boundary
 
