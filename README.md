@@ -1,0 +1,17 @@
+# ABAP Review Standards
+
+Portable ABAP development and code review skill covering version-aware syntax, semantic correctness, security, transactions, performance, CDS, RAP, and integration code. It contains no customer-specific system facts.
+
+## Install
+
+Clone this repository with your normal GitHub authentication. Copy `skills/abap-review-standards` into the user skill directory of the Agent you use. Each Agent should use its documented skill directory. Project rules remain in the project.
+
+For periodic updates, schedule `git pull --ff-only` in the cloned repository and then copy the skill folder into that Agent's user skill directory. Review the Git diff before updating a production Agent. A private repository requires each Agent host to have read access; do not embed tokens in scheduled commands or files.
+
+## Maintenance
+
+The maintainer checks upstream sources weekly and publishes only reviewed changes. See [maintenance.md](skills/abap-review-standards/references/maintenance.md) and [UPSTREAM.md](sources/UPSTREAM.md). The current skill is a review guide; only a syntax check in the target ABAP system can confirm compilation for that release.
+
+## Provenance
+
+Initial content combines the previously drafted local `abap-engineering` guidance with a more specific syntax and audit checklist. The SAP documentation and style guides below are reference sources, not copied text. Repository content is independent of any specific SAP customer environment.
