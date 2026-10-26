@@ -2,6 +2,8 @@
 
 Portable ABAP engineering and code review skill covering version-aware syntax, code formatting, implementation guidance, semantic correctness, security, transactions, performance, CDS, RAP, and integration code. It contains no customer-specific system facts.
 
+[中文版说明](README.zh-CN.md) · [中文规则总览](skills/abap-review-standards/references/zh-CN/overview.md). The Chinese files mirror the main guidance; keep them aligned when rules change.
+
 ## Install
 
 Clone this repository with your normal GitHub authentication. Copy `skills/abap-review-standards` into the user skill directory of the Agent you use. Each Agent should use its documented skill directory. Project rules remain in the project.

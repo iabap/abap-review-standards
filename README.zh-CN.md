@@ -1,0 +1,30 @@
+# ABAP Review Standards：中文版说明
+
+本仓库提供通用 ABAP 工程与代码审查 Skill，覆盖随版本变化的语法、代码格式、实现指导、语义正确性、安全、事务、性能、CDS、RAP 及集成代码。仓库不包含客户专属系统事实。
+
+## 中文对照入口
+
+- [Skill 中文总览](skills/abap-review-standards/references/zh-CN/overview.md)
+- [语法与语义审查](skills/abap-review-standards/references/zh-CN/syntax-review.md)
+- [代码格式化](skills/abap-review-standards/references/zh-CN/formatting.md)
+- [ABAP 工程实践](skills/abap-review-standards/references/zh-CN/engineering.md)
+- [代码审计与质量审查](skills/abap-review-standards/references/zh-CN/audit-review.md)
+- [目标系统事实核验](skills/abap-review-standards/references/zh-CN/system-grounding.md)
+- [CDS、RAP、OData 与 Fiori Elements](skills/abap-review-standards/references/zh-CN/cds-rap.md)
+- [规范维护](skills/abap-review-standards/references/zh-CN/maintenance.md)
+
+英文 [SKILL.md](skills/abap-review-standards/SKILL.md) 和英文 references 是维护基准；中文文件逐项对照，规则变化时应同步修改。语言版本、项目约定及目标系统的实际定义仍决定某条规则是否适用。
+
+## 安装与更新
+
+用常规 GitHub 身份验证克隆此私有仓库，将 `skills/abap-review-standards` 复制到所用 Agent 的用户级 Skill 目录。不同 Agent 应使用其自身文档规定的位置；项目规则仍保留在项目中。
+
+定时更新时，在克隆目录执行 `git -C <checkout> pull --ff-only`，再将 Skill 目录同步到 Agent 的用户级目录。若 Agent 可直接从克隆目录读取 Skill，可指向该目录。更新生产环境的 Agent 前先检查差异。访问私有仓库需要各主机具备读取权限；不要在计划任务命令或文件中写入令牌。
+
+格式化默认规则见[中文格式化规范](skills/abap-review-standards/references/zh-CN/formatting.md)，项目或团队的 Formatter 配置优先。
+
+## 维护与验证
+
+维护者每周核对[上游来源](sources/UPSTREAM.md)，只发布已审查的实质变化；流程见[中文维护规则](skills/abap-review-standards/references/zh-CN/maintenance.md)。本 Skill 指导开发、格式化和审查；只有目标 ABAP 系统的语法检查才能确认该系统和版本上的编译有效性。
+
+初版结合了先前本地 `abap-engineering` 指导和更具体的语法、审计检查点。SAP 文档与风格指南是注明出处的参考来源，仓库内容为改写后的通用指导，不属于任何特定客户环境。

@@ -7,6 +7,8 @@ description: Review, implement, format, debug, or modernize ABAP, Open SQL, CDS,
 
 Use the target ABAP system, language version, and project rules to decide which syntax and APIs are valid. This skill is portable across SAP systems and agents. It contains no customer-specific objects or connection details.
 
+Chinese parallel guide: [中文总览](references/zh-CN/overview.md). Keep it aligned with this entrypoint and the English references when changing rules.
+
 ## Workflow
 
 1. Identify the task, target SID/client or ABAP environment, release, language version, and changed objects. If unknown, mark release-dependent conclusions `not verified`.
