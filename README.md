@@ -10,6 +10,8 @@ Clone this repository with your normal GitHub authentication. Copy `skills/abap-
 
 For periodic updates, schedule `git -C <checkout> pull --ff-only` in the cloned repository and then copy `skills/abap-review-standards` into that Agent's user skill directory. If the Agent supports reading a skill directly from the checkout, point it at that folder instead of copying. Review the Git diff before updating a production Agent. A private repository requires each Agent host to have read access; do not embed tokens in scheduled commands or files.
 
+To request an update from another Agent, copy the prompt in [self-update.md](skills/abap-review-standards/references/self-update.md) ([Chinese](skills/abap-review-standards/references/zh-CN/self-update.md)).
+
 Formatting defaults and formatter scope are documented in [formatting.md](skills/abap-review-standards/references/formatting.md). Project or team formatter settings take precedence.
 
 The optional [ARC-1 connector guide](skills/abap-review-standards/references/arc-1.md) ([Chinese](skills/abap-review-standards/references/zh-CN/arc-1.md)) covers installation, connection naming, per-session target confirmation, scheduled updates, and version-aware function-group troubleshooting. Core review rules do not depend on ARC-1.

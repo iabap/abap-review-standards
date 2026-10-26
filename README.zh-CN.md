@@ -12,6 +12,7 @@
 - [目标系统事实核验](skills/abap-review-standards/references/zh-CN/system-grounding.md)
 - [CDS、RAP、OData 与 Fiori Elements](skills/abap-review-standards/references/zh-CN/cds-rap.md)
 - [规范维护](skills/abap-review-standards/references/zh-CN/maintenance.md)
+- [复制给其他 Agent 的更新提示词](skills/abap-review-standards/references/zh-CN/self-update.md)
 - [ARC-1 连接、更新与函数组排查](skills/abap-review-standards/references/zh-CN/arc-1.md)
 
 英文 [SKILL.md](skills/abap-review-standards/SKILL.md) 和英文 references 是维护基准；中文文件逐项对照，规则变化时应同步修改。语言版本、项目约定及目标系统的实际定义仍决定某条规则是否适用。
@@ -21,6 +22,8 @@
 用常规 GitHub 身份验证克隆此私有仓库，将 `skills/abap-review-standards` 复制到所用 Agent 的用户级 Skill 目录。不同 Agent 应使用其自身文档规定的位置；项目规则仍保留在项目中。
 
 定时更新时，在克隆目录执行 `git -C <checkout> pull --ff-only`，再将 Skill 目录同步到 Agent 的用户级目录。若 Agent 可直接从克隆目录读取 Skill，可指向该目录。更新生产环境的 Agent 前先检查差异。访问私有仓库需要各主机具备读取权限；不要在计划任务命令或文件中写入令牌。
+
+让另一台电脑上的 Agent 自行更新时，直接复制[中文更新提示词](skills/abap-review-standards/references/zh-CN/self-update.md)。
 
 格式化默认规则见[中文格式化规范](skills/abap-review-standards/references/zh-CN/formatting.md)，项目或团队的 Formatter 配置优先。
 
