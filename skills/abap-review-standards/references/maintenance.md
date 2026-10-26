@@ -9,3 +9,5 @@ This repository is the editable source of truth. Other agents may periodically p
 5. Publish reviewed changes by a versioned commit or pull request. Consumers pull a tagged/reviewed revision; no automatic merge of upstream wording.
 
 Public reference material is paraphrased with attribution. Do not copy entire guides, proprietary documents, or another agent's private prompts into this repository.
+
+For the optional ARC-1 adapter, also check the official release notes, updating guide, local setup, and tool reference. Keep its English/Chinese files aligned, record the documentation version reviewed, and distinguish connector capabilities from the target SAP release. Never publish local MCP entries or credentials. Software upgrades belong to a separate host-side task with connection-preservation and rollback checks.

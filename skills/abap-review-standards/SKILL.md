@@ -9,6 +9,8 @@ Use the target ABAP system, language version, and project rules to decide which 
 
 Chinese parallel guide: [Chinese overview](references/zh-CN/overview.md). Keep it aligned with this entrypoint and the English references when changing rules.
 
+If ARC-1 is the configured SAP connector, read the optional [ARC-1 guide](references/arc-1.md) ([Chinese](references/zh-CN/arc-1.md)) for setup, connection selection, upgrades, and function-group version checks. At the start of each SAP work session, ask the user to confirm the target environment and client; before any code change, confirm the actual connection again. Do not infer DEV/QAS/PRD from a server label alone.
+
 ## Workflow
 
 1. Identify the task, target SID/client or ABAP environment, release, language version, and changed objects. If unknown, mark release-dependent conclusions `not verified`.
