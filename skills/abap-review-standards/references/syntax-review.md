@@ -26,6 +26,7 @@ The ABAP Keyword Documentation for the **target release and language version** i
 ## Classic ABAP and migration
 
 - Review `FORM`/`PERFORM`, function modules, includes, selection screens, dynpros, BDC, and update tasks in their actual execution context. Preserve calling conventions and screen/transaction state when modernizing.
+- For source-assigned selection-screen labels such as `%_s_matnr_%_app_%-text = 'Material'.` in `INITIALIZATION`, verify the generated component name, target-release syntax, first display and repeat display, and required languages on the actual report. Do not mistake such a label assignment for a selection text stored in the program text pool.
 - For obsolete or discouraged statements, distinguish a valid legacy construct from a compile error. Suggest migration only when it improves the requested code path and the target release supports the replacement.
 - Check implicit work areas, header lines, `OCCURS`, `TABLES`, and untyped parameters for hidden state or conversion problems; never label them invalid merely because newer style exists.
 
