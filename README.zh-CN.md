@@ -19,6 +19,16 @@
 
 ## 安装与更新
 
+### 复制给 WorkBuddy 的安装提示词
+
+```text
+请帮我安装通用 ABAP Skill `abap-review-standards`，来源是私有仓库 https://github.com/iabap/abap-review-standards 的 main 分支。先确认你当前 WorkBuddy 版本支持的用户级 Skill 安装方式和实际目录，并检查是否已有同名 Skill；使用本机已有的 GitHub 授权读取仓库，不要让我在聊天中粘贴令牌。先核对仓库 VERSION 和 SKILL.md，只安装仓库内的 skills/abap-review-standards 到正确位置；已有本地修改须先备份，若无法无冲突合并就请我决定。安装后验证 Skill 可被 WorkBuddy 发现，检查中英文参考文件和链接，并报告版本、来源修订号及安装位置。如果当前 WorkBuddy 不支持直接安装此格式，请说明限制，并给出可用的导入步骤，不要声称安装成功。
+
+ARC-1 是可选的，请在 Skill 安装成功后询问我是否也要配置。若我选择配置，先核对 WorkBuddy 当前版本的 MCP 设置方式与 ARC-1 官方安装文档，再检查是否已有 ARC-1 连接；保留现有连接与安全开关，不创建重复连接。按实际环境、SID、客户端命名各连接，并逐个核对配置目标；凭据只通过本机受保护的配置或认证界面录入，不在聊天、仓库或日志中展示。默认保持只读，不为测试连接而开启 SAP 写入、激活、传输修改、自由 SQL 或业务数据预览。配置后仅做安全的只读连接检查；无法确认实际 SID/客户端时明确标记 not verified，并在写入前停止。
+```
+
+如需 ARC-1，详细边界见[中文连接指南](skills/abap-review-standards/references/zh-CN/arc-1.md)。
+
 用常规 GitHub 身份验证克隆此私有仓库，将 `skills/abap-review-standards` 复制到所用 Agent 的用户级 Skill 目录。不同 Agent 应使用其自身文档规定的位置；项目规则仍保留在项目中。
 
 定时更新时，在克隆目录执行 `git -C <checkout> pull --ff-only`，再将 Skill 目录同步到 Agent 的用户级目录。若 Agent 可直接从克隆目录读取 Skill，可指向该目录。更新生产环境的 Agent 前先检查差异。访问私有仓库需要各主机具备读取权限；不要在计划任务命令或文件中写入令牌。
