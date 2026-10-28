@@ -6,9 +6,9 @@ Portable ABAP engineering and code review skill covering version-aware syntax, c
 
 ## Install
 
-### Prompt for WorkBuddy
+### Installation prompt for any Agent
 
-Copy the [Chinese installation prompt](README.zh-CN.md#复制给-workbuddy-的安装提示词) into WorkBuddy. It installs this Skill first and asks whether to configure ARC-1 afterward. WorkBuddy should verify its supported Skill and MCP settings, use the machine's existing GitHub authorization, preserve existing connections, and report the installed version and location. ARC-1 remains optional.
+Copy the [Chinese installation prompt](README.zh-CN.md#复制给任意-agent-的安装提示词) into the Agent you use. It asks the Agent to verify its own Skill and MCP capabilities, install this Skill, and offer ARC-1 as a separate optional step. No Agent-specific path or integration method is assumed.
 
 Clone this repository with your normal GitHub authentication. Copy `skills/abap-review-standards` into the user skill directory of the Agent you use. Each Agent should use its documented skill directory. Project rules remain in the project.
 

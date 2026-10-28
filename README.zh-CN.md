@@ -19,12 +19,12 @@
 
 ## 安装与更新
 
-### 复制给 WorkBuddy 的安装提示词
+### 复制给任意 Agent 的安装提示词
 
 ```text
-请帮我安装通用 ABAP Skill `abap-review-standards`，来源是私有仓库 https://github.com/iabap/abap-review-standards 的 main 分支。先确认你当前 WorkBuddy 版本支持的用户级 Skill 安装方式和实际目录，并检查是否已有同名 Skill；使用本机已有的 GitHub 授权读取仓库，不要让我在聊天中粘贴令牌。先核对仓库 VERSION 和 SKILL.md，只安装仓库内的 skills/abap-review-standards 到正确位置；已有本地修改须先备份，若无法无冲突合并就请我决定。安装后验证 Skill 可被 WorkBuddy 发现，检查中英文参考文件和链接，并报告版本、来源修订号及安装位置。如果当前 WorkBuddy 不支持直接安装此格式，请说明限制，并给出可用的导入步骤，不要声称安装成功。
+请帮我安装通用 ABAP Skill `abap-review-standards`，来源是私有仓库 https://github.com/iabap/abap-review-standards 的 main 分支。先查明你当前这个 Agent 及其版本支持哪种 Skill 安装方式、用户级安装位置和加载/重启要求，检查是否已有同名 Skill；不要猜测其他 Agent 的目录。使用本机已有的 GitHub 授权读取仓库，不要让我在聊天中粘贴令牌。先核对仓库 VERSION 和 SKILL.md，只安装仓库内的 skills/abap-review-standards 到你实际支持的位置；已有本地修改须先备份，若无法无冲突合并就请我决定。安装后验证 Skill 确实可被当前 Agent 发现，检查中英文参考文件和链接，并报告版本、来源修订号及安装位置。如果当前 Agent 不支持直接安装此格式，请说明限制，并给出可用的导入步骤，不要声称安装成功。
 
-ARC-1 是可选的，请在 Skill 安装成功后询问我是否也要配置。若我选择配置，先核对 WorkBuddy 当前版本的 MCP 设置方式与 ARC-1 官方安装文档，再检查是否已有 ARC-1 连接；保留现有连接与安全开关，不创建重复连接。按实际环境、SID、客户端命名各连接，并逐个核对配置目标；凭据只通过本机受保护的配置或认证界面录入，不在聊天、仓库或日志中展示。默认保持只读，不为测试连接而开启 SAP 写入、激活、传输修改、自由 SQL 或业务数据预览。配置后仅做安全的只读连接检查；无法确认实际 SID/客户端时明确标记 not verified，并在写入前停止。
+ARC-1 是可选的，请在 Skill 安装成功后询问我是否也要配置。若我选择配置，先核对当前 Agent 及其版本支持的 MCP 设置方式与 ARC-1 官方安装文档，再检查是否已有 ARC-1 连接；保留现有连接与安全开关，不创建重复连接。按实际环境、SID、客户端命名各连接，并逐个核对配置目标；凭据只通过本机受保护的配置或认证界面录入，不在聊天、仓库或日志中展示。默认保持只读，不为测试连接而开启 SAP 写入、激活、传输修改、自由 SQL 或业务数据预览。配置后仅做安全的只读连接检查；无法确认实际 SID/客户端时明确标记 not verified，并在写入前停止。如果当前 Agent 不支持 ARC-1 所需的 MCP 方式，请说明限制和可行替代方案，不要改动既有 SAP 连接。
 ```
 
 如需 ARC-1，详细边界见[中文连接指南](skills/abap-review-standards/references/zh-CN/arc-1.md)。
