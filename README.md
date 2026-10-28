@@ -8,7 +8,13 @@ Portable ABAP engineering and code review skill covering version-aware syntax, c
 
 ### Installation prompt for any Agent
 
-Copy the [Chinese installation prompt](README.zh-CN.md#复制给任意-agent-的安装提示词) into the Agent you use. It asks the Agent to verify its own Skill and MCP capabilities, install this Skill, and offer ARC-1 as a separate optional step. No Agent-specific path or integration method is assumed.
+Copy the following prompt into the Agent you use. It installs this Skill first and offers ARC-1 as an optional step. The Agent must check its own supported installation method.
+
+```text
+请帮我安装通用 ABAP Skill `abap-review-standards`，来源是私有仓库 https://github.com/iabap/abap-review-standards 的 main 分支。先查明你当前这个 Agent 及其版本支持哪种 Skill 安装方式、用户级安装位置和加载/重启要求，检查是否已有同名 Skill；不要猜测其他 Agent 的目录。使用本机已有的 GitHub 授权读取仓库，不要让我在聊天中粘贴令牌。先核对仓库 VERSION 和 SKILL.md，只安装仓库内的 skills/abap-review-standards 到你实际支持的位置；已有本地修改须先备份，若无法无冲突合并就请我决定。安装后验证 Skill 确实可被当前 Agent 发现，检查中英文参考文件和链接，并报告版本、来源修订号及安装位置。如果当前 Agent 不支持直接安装此格式，请说明限制，并给出可用的导入步骤，不要声称安装成功。
+
+ARC-1 是可选的，请在 Skill 安装成功后询问我是否也要配置。若我选择配置，先核对当前 Agent 及其版本支持的 MCP 设置方式与 ARC-1 官方安装文档，再检查是否已有 ARC-1 连接；保留现有连接与安全开关，不创建重复连接。按实际环境、SID、客户端命名各连接，并逐个核对配置目标；凭据只通过本机受保护的配置或认证界面录入，不在聊天、仓库或日志中展示。默认保持只读，不为测试连接而开启 SAP 写入、激活、传输修改、自由 SQL 或业务数据预览。配置后仅做安全的只读连接检查；无法确认实际 SID/客户端时明确标记 not verified，并在写入前停止。如果当前 Agent 不支持 ARC-1 所需的 MCP 方式，请说明限制和可行替代方案，不要改动既有 SAP 连接。
+```
 
 Clone this repository with your normal GitHub authentication. Copy `skills/abap-review-standards` into the user skill directory of the Agent you use. Each Agent should use its documented skill directory. Project rules remain in the project.
 
