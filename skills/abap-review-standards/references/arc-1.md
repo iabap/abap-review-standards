@@ -10,7 +10,7 @@ Record **both** the installed package version and the executable/command actuall
 
 ## Separate SAP connections and name them unambiguously
 
-Create a separate named MCP entry per target system and client. Use `ARC-<LANDSCAPE>-<ENV>-<SID>-<CLIENT>` where `ENV` is `DEV`, `QAS`, or `PRD`, `SID` is the actual system identifier, and `CLIENT` is the three-digit SAP client. Fictitious examples: `ARC-FIN-DEV-XYZ-100` and `ARC-FIN-QAS-XYZ-200`. If an identifier is unavailable, use an explicit `UNKNOWN` segment and block writes until resolved. Names are routing hints, never proof of the live destination. Avoid vague names such as `SAP`, `default`, or `ARC1`; do not reuse one label for different targets. Keep real hosts, usernames, clients, and secrets outside this repository.
+Create a separate named MCP entry per target system and client. Use `ARC-<ENV>-<SID>-<CLIENT>` where `ENV` is `DEV`, `QAS`, or `PRD`, `SID` is the actual system identifier, and `CLIENT` is the three-digit SAP client. Fictitious examples: `ARC-DEV-XYZ-100` and `ARC-QAS-XYZ-200`. If an identifier is unavailable, use an explicit `UNKNOWN` segment and block writes until resolved. Names are routing hints, never proof of the live destination. Avoid vague names such as `SAP`, `default`, or `ARC1`; do not reuse one label for different targets. If two distinct targets would receive the same alias, report the collision and obtain a distinguishing name before creating another entry. Keep real hosts, usernames, clients, and secrets outside this repository.
 
 ## Agent-owned connections, shared local inventory
 
@@ -27,11 +27,11 @@ For example, a client supporting `mcpServers` may define two entries with the sa
 ```json
 {
   "mcpServers": {
-    "ARC-FIN-DEV-XYZ-100": {
+    "ARC-DEV-XYZ-100": {
       "command": "npx", "args": ["-y", "arc-1@<reviewed-version>"],
       "env": { "SAP_URL": "<DEV_ADT_URL>", "SAP_USER": "<DEV_USER>", "SAP_PASSWORD": "<SECRET_FROM_PROTECTED_CONFIG>", "SAP_CLIENT": "<DEV_CLIENT>" }
     },
-    "ARC-FIN-QAS-XYZ-200": {
+    "ARC-QAS-XYZ-200": {
       "command": "npx", "args": ["-y", "arc-1@<reviewed-version>"],
       "env": { "SAP_URL": "<QAS_ADT_URL>", "SAP_USER": "<QAS_USER>", "SAP_PASSWORD": "<SECRET_FROM_PROTECTED_CONFIG>", "SAP_CLIENT": "<QAS_CLIENT>" }
     }
