@@ -21,7 +21,7 @@
 
 完整的可复制提示词已直接放在[仓库首页的 Install 章节](README.md#installation-prompt-for-any-agent)，进入仓库即可看到。
 
-如需 ARC-1，详细边界见[中文连接指南](skills/abap-review-standards/references/zh-CN/arc-1.md)。
+安装提示词会先只读盘点各 Agent 已有的 ARC-1 连接，并建立不含凭据的本机索引；以后可直接说“列出 ARC-1 连接”获取与实际配置核对过的清单。如需新增 ARC-1，详细边界见[中文连接指南](skills/abap-review-standards/references/zh-CN/arc-1.md)。
 
 用常规 GitHub 身份验证克隆此私有仓库，将 `skills/abap-review-standards` 复制到所用 Agent 的用户级 Skill 目录。不同 Agent 应使用其自身文档规定的位置；项目规则仍保留在项目中。
 
@@ -31,7 +31,7 @@
 
 格式化默认规则见[中文格式化规范](skills/abap-review-standards/references/zh-CN/formatting.md)，项目或团队的 Formatter 配置优先。
 
-使用 ARC-1 时参照[可选连接指南](skills/abap-review-standards/references/zh-CN/arc-1.md)：包含 DEV/QAS/PRD 与客户端命名、每次会话确认目标、定时更新，以及随版本排查函数组创建失败。核心 ABAP 规范不依赖 ARC-1。
+使用 ARC-1 时参照[可选连接指南](skills/abap-review-standards/references/zh-CN/arc-1.md)：包含跨 Agent 连接盘点与查询、DEV/QAS/PRD 与客户端命名、每次会话确认目标、定时更新，以及随版本排查函数组创建失败。核心 ABAP 规范不依赖 ARC-1。
 
 ## 维护与验证
 
