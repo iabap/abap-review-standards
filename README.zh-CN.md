@@ -21,7 +21,7 @@
 
 完整的可复制提示词已直接放在[仓库首页的 Install 章节](README.md#installation-prompt-for-any-agent)，进入仓库即可看到。
 
-安装提示词会先只读盘点各 Agent 已有的 ARC-1 连接，并建立不含凭据的本机索引；以后可直接说“列出 ARC-1 连接”获取与实际配置核对过的清单。如需新增 ARC-1，详细边界见[中文连接指南](skills/abap-review-standards/references/zh-CN/arc-1.md)。
+安装提示词只检查当前 Agent 自己的 Skill 目录和 ARC-1 配置。各 Agent 保留独立的 MCP 配置，通过统一命名规则和不含凭据的本机索引汇总连接；以后可直接说“列出 ARC-1 连接”，当前 Agent 会核对自己的实际配置，并标明其他 Agent 条目的上次登记状态。如需新增 ARC-1，详细边界见[中文连接指南](skills/abap-review-standards/references/zh-CN/arc-1.md)。
 
 用常规 GitHub 身份验证克隆此私有仓库，将 `skills/abap-review-standards` 复制到所用 Agent 的用户级 Skill 目录。不同 Agent 应使用其自身文档规定的位置；项目规则仍保留在项目中。
 

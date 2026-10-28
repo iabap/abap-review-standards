@@ -8,14 +8,14 @@ Portable ABAP engineering and code review skill covering version-aware syntax, c
 
 ### Installation prompt for any Agent
 
-Copy the following prompt into the Agent you use. It installs this Skill, inventories any existing ARC-1 connections, and offers ARC-1 setup as an optional step. The Agent must check its own supported installation method.
+Copy the following prompt into the Agent you use. It installs this Skill for that Agent, inventories only its own ARC-1 connections, and offers ARC-1 setup as an optional step. The Agent must check its own supported installation method.
 
 ```text
-请帮我安装通用 ABAP Skill `abap-review-standards`，来源是私有仓库 https://github.com/iabap/abap-review-standards 的 main 分支。先查明你当前这个 Agent 及其版本支持哪种 Skill 安装方式、用户级安装位置和加载/重启要求，检查是否已有同名 Skill；不要猜测其他 Agent 的目录。使用本机已有的 GitHub 授权读取仓库，不要让我在聊天中粘贴令牌。先核对仓库 VERSION 和 SKILL.md，只安装仓库内的 skills/abap-review-standards 到你实际支持的位置；已有本地修改须先备份，若无法无冲突合并就请我决定。安装后验证 Skill 确实可被当前 Agent 发现，检查中英文参考文件和链接，并报告版本、来源修订号及安装位置。如果当前 Agent 不支持直接安装此格式，请说明限制，并给出可用的导入步骤，不要声称安装成功。
+请帮我为**你当前这个 Agent**安装通用 ABAP Skill `abap-review-standards`，来源是私有仓库 https://github.com/iabap/abap-review-standards 的 main 分支。先按你自己的官方文档和实际版本确定支持的 Skill 安装方式、用户级目录及加载/重启要求。只在**当前 Agent 自己的 Skill 搜索路径**中检查同名 Skill、重复安装和本地修改；不要扫描、安装、更新或清理 Codex、WorkBuddy、Claude 等其他 Agent 的 Skill 目录，也不要因其他 Agent 已安装而认定你已安装。使用本机已有的 GitHub 授权读取仓库，不要让我在聊天中粘贴令牌。先核对仓库 VERSION 和 SKILL.md，只安装仓库内的 skills/abap-review-standards 到当前 Agent 实际支持的位置；已有本地修改须先备份，若无法无冲突合并就请我决定。安装后在当前 Agent 内验证 Skill 可被发现，检查中英文参考文件和链接，并报告版本、来源修订号及安装位置。如果当前 Agent 不支持直接安装此格式，请说明限制，并给出可用的导入步骤，不要声称安装成功。
 
-安装后按 Skill 的 ARC-1 指南，只读盘点当前 Agent 及本机可访问的其他常用 Agent 中已有的 ARC-1 连接，核对各自实际配置位置和生效范围。把现有名称、所属 Agent、统一别名 `ARC-<业务域>-<环境>-<SID>-<客户端>`、环境与客户端的证据状态、启动版本和安全开关建立为本机索引 `~/.abap-review-standards/arc-1-connections.json`；缺失或无法核实的信息写 `UNKNOWN` / `not verified`。索引不进入仓库，不记录凭据或完整连接串；不要直接重命名、合并、覆盖已有连接或更改安全开关。向我报告清单及名称冲突。以后我说“列出 ARC-1 连接”时，请重新读取实际配置，与索引比对后给我一张清单，指出过期条目；不要仅凭连接名称或 URL 声称已核实目标 SID/客户端。
+安装后按 Skill 的 ARC-1 指南，只读盘点**当前 Agent 自己管理的** MCP 连接及其生效范围，不扫描其他 Agent 的配置目录。各 Agent 保留各自的 MCP 配置和安全开关；统一的是命名规则与本机连接清单，不是配置文件。把当前 Agent 的现有名称、统一别名 `ARC-<业务域>-<环境>-<SID>-<客户端>`、环境与客户端的证据状态、启动版本和安全开关登记到本机索引 `~/.abap-review-standards/arc-1-connections.json`，保留其他 Agent 已登记的条目，但不要替它们修改或核实配置。缺失或无法核实的信息写 `UNKNOWN` / `not verified`。索引不进入仓库，不记录凭据或完整连接串；不要直接重命名、合并、覆盖已有连接或更改安全开关。以后我说“列出 ARC-1 连接”时，请重新读取**你自己的**实际配置，与索引比对后给我一张清单；其他 Agent 的条目仅显示其上次登记状态和时间，不能称为本次已核实。不要仅凭连接名称或 URL 声称已核实目标 SID/客户端。
 
-ARC-1 是可选的，请在 Skill 安装成功后询问我是否也要安装或新增连接。若我选择配置，先核对当前 Agent 及其版本支持的 MCP 设置方式与 ARC-1 官方安装文档，复用或扩充现有清单，避免重复连接。新连接按实际环境、SID、客户端命名，并逐个核对配置目标；若要调整旧名称，先列出具体映射与受影响的引用，让我选择后再备份修改。凭据只通过本机受保护的配置或认证界面录入，不在聊天、仓库或日志中展示。默认保持只读，不为测试连接而开启 SAP 写入、激活、传输修改、自由 SQL 或业务数据预览。配置后仅做安全的只读连接检查；无法确认实际 SID/客户端时明确标记 not verified，并在写入前停止。如果当前 Agent 不支持 ARC-1 所需的 MCP 方式，请说明限制和可行替代方案，不要改动既有 SAP 连接。
+ARC-1 是可选的，请在 Skill 安装成功后询问我是否也要在**当前 Agent**安装或新增连接。若我选择配置，先核对当前 Agent 及其版本支持的 MCP 设置方式与 ARC-1 官方安装文档，复用或扩充当前 Agent 的现有连接，避免重复。新连接按实际环境、SID、客户端命名，并逐个核对配置目标；若要调整旧名称，先列出具体映射与受影响的引用，让我选择后再备份修改。不要从其他 Agent 复制 MCP 配置或凭据；凭据只通过本机受保护的配置或认证界面录入，不在聊天、仓库或日志中展示。默认保持只读，不为测试连接而开启 SAP 写入、激活、传输修改、自由 SQL 或业务数据预览。配置后仅做安全的只读连接检查；无法确认实际 SID/客户端时明确标记 not verified，并在写入前停止。如果当前 Agent 不支持 ARC-1 所需的 MCP 方式，请说明限制和可行替代方案，不要改动既有 SAP 连接。
 ```
 
 Clone this repository with your normal GitHub authentication. Copy `skills/abap-review-standards` into the user skill directory of the Agent you use. Each Agent should use its documented skill directory. Project rules remain in the project.
@@ -26,7 +26,7 @@ To request an update from another Agent, copy the prompt in [self-update.md](ski
 
 Formatting defaults and formatter scope are documented in [formatting.md](skills/abap-review-standards/references/formatting.md). Project or team formatter settings take precedence.
 
-The optional [ARC-1 connector guide](skills/abap-review-standards/references/arc-1.md) ([Chinese](skills/abap-review-standards/references/zh-CN/arc-1.md)) covers installation, cross-Agent connection inventory and queries, connection naming, per-session target confirmation, scheduled updates, and version-aware function-group troubleshooting. Core review rules do not depend on ARC-1.
+The optional [ARC-1 connector guide](skills/abap-review-standards/references/arc-1.md) ([Chinese](skills/abap-review-standards/references/zh-CN/arc-1.md)) covers Agent-owned connections with a shared local inventory, connection naming, per-session target confirmation, scheduled updates, and version-aware function-group troubleshooting. Core review rules do not depend on ARC-1.
 
 ## Maintenance
 
