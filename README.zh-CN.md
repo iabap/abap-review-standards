@@ -49,7 +49,7 @@
 
 格式化默认规则见[中文格式化规范](skills/abap-review-standards/references/zh-CN/formatting.md)，项目或团队的 Formatter 配置优先。
 
-使用 ARC-1 时参照[可选连接指南](skills/abap-review-standards/references/zh-CN/arc-1.md)：包含跨 Agent 连接盘点与查询、DEV/QAS/PRD 与客户端命名、每次会话确认目标、定时更新，以及随版本排查函数组创建失败。核心 ABAP 规范不依赖 ARC-1。
+使用 ARC-1 时参照[可选连接指南](skills/abap-review-standards/references/zh-CN/arc-1.md)：包含连接盘点与查询、命名、每次新会话弹框选择并确认客户端（无弹框时在聊天中询问）、定时更新，以及随版本排查函数组创建失败。会话选择无需另连 ADT 核实 SID/客户端；核心 ABAP 规范不依赖 ARC-1。
 
 ## 维护与验证
 
