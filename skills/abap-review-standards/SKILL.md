@@ -15,6 +15,10 @@ If ARC-1 is configured or the user asks to inventory ARC-1 connections, read the
 
 ## Workflow
 
+Read the [Agent execution contract](references/agent-contract.md) ([Chinese](references/zh-CN/agent-contract.md)) first: apply mandatory/default/recommended rule levels, give a short object design, resolve concrete conflicts, and report rule-linked evidence. Use [structural templates](references/implementation-templates.md) ([Chinese](references/zh-CN/implementation-templates.md)) rather than copying the isolated calculation fixture as production architecture.
+
+For reusable results, business actions or changes to existing contracts, read [results/actions/compatibility](references/business-operations.md) ([Chinese](references/zh-CN/business-operations.md)). For selection parameters, execution modes, configuration or file import/export, read [input/output conventions](references/input-output.md) ([Chinese](references/zh-CN/input-output.md)). Apply only relevant sections and preserve simple existing contracts.
+
 For tables, structures, table types, data elements or domains, read [DDIC modeling](references/ddic-modeling.md) and [naming](references/naming.md). Elementary business fields must have a verified data-element/domain chain; reuse semantically suitable standard/existing objects, otherwise create custom ones. Apply supported composite/reference typing explicitly. New repository objects, fields and FM parameters follow project naming or the documented fallback patterns.
 
 For ordinary FMs/function groups, read [FM organization](references/function-modules.md); for payload adapters, read [interface/JSON contracts](references/interface-json.md). Small FMs may keep direct business assignments; choose local/global classes by actual reuse scope. Apply [batch/retry/state recommendations](references/batch-state.md) when volume or side effects warrant them. Their Chinese counterparts are linked from the development-profile index.

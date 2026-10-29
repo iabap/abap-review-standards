@@ -1,5 +1,7 @@
 # Maintaining the standards
 
+Preserve stable IDs and mandatory/default/recommended levels in [the Agent contract](agent-contract.md). A new upstream suggestion is not automatically a mandatory project rule; record user adoption, scope and exceptions when levels change. Keep structural templates and bilingual rule tables aligned.
+
 This repository is the editable source of truth. Other agents may periodically pull it, but must not silently rewrite local project rules. A weekly maintainer review should:
 
 1. Compare the listed upstream sources and any user-named agent repositories or local skill files with the last reviewed revision.

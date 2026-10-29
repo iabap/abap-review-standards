@@ -1,5 +1,7 @@
 # ABAP 工程实践
 
+按[规则级别](agent-contract.md)、[结果/动作/兼容契约](business-operations.md)、适用的[输入输出约定](input-output.md)和[结构模板](implementation-templates.md)实施，交付关联真实对象/源码及验证证据。
+
 新增字段及可复用业务类型按[DDIC 建模](ddic-modeling.md)处理；对象、字段和参数按[命名规范](naming.md)命名。
 
 设计前先选择[开发对象类型](development-profiles.md)。经典报表按[报表与 ALV 约定](report-alv.md)实现；内存计算夹具不作为报表架构模板。

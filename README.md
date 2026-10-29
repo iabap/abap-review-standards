@@ -6,6 +6,8 @@ Portable ABAP engineering and code review skill covering version-aware syntax, c
 
 ## Install
 
+Start implementation with the [Agent execution contract](skills/abap-review-standards/references/agent-contract.md), [object/delivery templates](skills/abap-review-standards/references/implementation-templates.md), [results/actions/compatibility](skills/abap-review-standards/references/business-operations.md) and relevant [input/output conventions](skills/abap-review-standards/references/input-output.md). Chinese entries are in [README.zh-CN.md](README.zh-CN.md).
+
 Data modeling: [DDIC tables/structures/elements/domains](skills/abap-review-standards/references/ddic-modeling.md) and [object/field/FM naming](skills/abap-review-standards/references/naming.md), with Chinese counterparts in the [Chinese index](README.zh-CN.md).
 
 Additional profiles: [ordinary FMs/function groups](skills/abap-review-standards/references/function-modules.md), [interfaces/JSON](skills/abap-review-standards/references/interface-json.md), and recommended [batch/retry/shared-state checks](skills/abap-review-standards/references/batch-state.md). Chinese counterparts are available from the [profile index](skills/abap-review-standards/references/zh-CN/development-profiles.md).

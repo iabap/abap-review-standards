@@ -4,6 +4,8 @@ Use for classic on-premise SAP GUI reports when the project supports this style.
 
 ## Architecture that permits an independent interface
 
+Use the [report structural template](implementation-templates.md) and [result/action contract](business-operations.md). Selection screens, variants and execution modes follow [input/output conventions](input-output.md).
+
 | Layer | Responsibility |
 | --- | --- |
 | Shared interface or global class | Define typed selection/request, detail, summary, messages and result; stable business keys and named memory IDs. Use existing DDIC types when appropriate. |

@@ -4,6 +4,11 @@
 
 ## 中文对照入口
 
+- [Agent 执行协议与规则级别](skills/abap-review-standards/references/zh-CN/agent-contract.md)
+- [对象结构与交付模板](skills/abap-review-standards/references/zh-CN/implementation-templates.md)
+- [返回结果、业务操作与兼容交付](skills/abap-review-standards/references/zh-CN/business-operations.md)
+- [选择参数、配置与文件处理](skills/abap-review-standards/references/zh-CN/input-output.md)
+
 - [DDIC 表、结构、表类型、数据元素与域](skills/abap-review-standards/references/zh-CN/ddic-modeling.md)
 - [对象、字段、FM 与参数命名规范](skills/abap-review-standards/references/zh-CN/naming.md)
 

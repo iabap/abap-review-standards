@@ -14,6 +14,8 @@ Use a global class/interface when independently called from other programs or sh
 
 ## Request state and outcomes
 
+Use the [FM structural template](implementation-templates.md) and [result/action contract](business-operations.md); for partial success, retain the valid per-item results explicitly instead of treating it as total failure.
+
 Prefer per-call local variables or a fresh request object. If group-global buffers or attributes are retained, define initialization, ownership and invalidation. Consecutive calls and error-then-success calls must not inherit an earlier payload, message or success flag.
 
 Return actionable messages with the failed step and business key as appropriate. Clear outgoing payload/success on failure and prevent subsequent sending of invalid data. Preserve established exceptions/return contracts; do not add modal GUI behavior to a reusable/headless entry. Commit ownership remains explicit.

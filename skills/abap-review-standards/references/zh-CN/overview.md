@@ -8,6 +8,8 @@
 
 ## 工作流程
 
+先阅读[Agent 执行协议](agent-contract.md)，按规则级别推进，采用[对象结构与交付模板](implementation-templates.md)；多行结果或业务操作阅读[返回结果/动作/兼容](business-operations.md)，选择参数、配置或文件功能阅读[输入输出约定](input-output.md)。交付以规则编号关联实际证据。
+
 新增表、结构、表类型、数据元素和域先阅读[DDIC 建模](ddic-modeling.md)；基础业务字段保留元素/域引用链。对象、字段和 FM 参数命名见[命名规范](naming.md)。
 
 普通 FM/函数组阅读[FM 开发约定](function-modules.md)，报文适配阅读[接口与 JSON](interface-json.md)；小型 FM 可以直接做业务赋值，按实际复用范围选择本地/全局类。批量或有副作用任务按需采用[批处理/重试/状态建议](batch-state.md)。

@@ -1,5 +1,7 @@
 # ABAP engineering guidance
 
+Apply [rule levels](agent-contract.md), [results/action/compatibility contracts](business-operations.md), relevant [input/output conventions](input-output.md) and the [structural templates](implementation-templates.md). Record actual object/source and verification evidence at delivery.
+
 For new fields and reusable business types, apply [DDIC modeling](ddic-modeling.md); object/field/parameter names follow [naming conventions](naming.md).
 
 Select the [development profile](development-profiles.md) before design. For classic reports, follow [report/ALV conventions](report-alv.md); the synthetic calculation fixture is not a report architecture template.

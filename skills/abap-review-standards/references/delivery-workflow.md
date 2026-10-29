@@ -39,6 +39,8 @@ For an authorized result test: compare detail rows at their business grain, inde
 
 ## 7. Deliver with a completion record
 
+Use the [delivery template](implementation-templates.md) and map the applicable [rule IDs](agent-contract.md) to source/objects and actual checks. Identify deviations, non-applicability and unverified items explicitly. Reading the rules or producing an object list is not runtime evidence.
+
 Report changed objects and purpose; target and evidence status; acceptance results; syntax/ATC/test results actually obtained; unresolved issues; package/transport and inactive/active state where relevant; deployment dependencies and rollback method. Release/transport/deployment actions require their own authorization. Completion means the agreed acceptance is supported by evidence, or the user receives an explicit incomplete status and precise next action.
 
 ## Complete example and exercise
