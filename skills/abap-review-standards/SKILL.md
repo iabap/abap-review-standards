@@ -15,6 +15,8 @@ If ARC-1 is configured or the user asks to inventory ARC-1 connections, read the
 
 ## Workflow
 
+For implementation or substantive refactoring, follow [requirement-to-delivery workflow](references/delivery-workflow.md) ([Chinese](references/zh-CN/delivery-workflow.md)): define acceptance, verify dependencies, implement, inspect real results, correct failures and record delivery evidence. Use the [complete synthetic example](references/delivery-example.md) when a runnable teaching fixture helps. Read the applicable references before coding; do not claim completion from a checklist alone.
+
 1. Identify the task, target SID/client or ABAP environment, release, language version, and changed objects. If unknown, mark release-dependent conclusions `not verified`.
 2. Read the full relevant source and dependencies. For system-dependent claims, follow [system-grounding.md](references/system-grounding.md). Do not label source-based inference as system verification.
 3. For syntax and language semantics, use [syntax-review.md](references/syntax-review.md). Treat examples as review prompts, not universal bans. Confirm actual syntax with the target system's syntax check when authorized.

@@ -4,6 +4,9 @@
 
 ## 中文对照入口
 
+- [从需求到可交付程序](skills/abap-review-standards/references/zh-CN/delivery-workflow.md)
+- [完整示例与失败修正练习](skills/abap-review-standards/references/zh-CN/delivery-example.md)，附[完整 ABAP 源码](skills/abap-review-standards/examples/z_demo_delivery.abap)
+
 - [Skill 中文总览](skills/abap-review-standards/references/zh-CN/overview.md)
 - [语法与语义审查](skills/abap-review-standards/references/zh-CN/syntax-review.md)
 - [代码格式化](skills/abap-review-standards/references/zh-CN/formatting.md)

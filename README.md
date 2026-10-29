@@ -6,6 +6,8 @@ Portable ABAP engineering and code review skill covering version-aware syntax, c
 
 ## Install
 
+Implementation guidance: [requirement-to-delivery workflow](skills/abap-review-standards/references/delivery-workflow.md) ([中文](skills/abap-review-standards/references/zh-CN/delivery-workflow.md)), [complete example](skills/abap-review-standards/references/delivery-example.md) ([中文](skills/abap-review-standards/references/zh-CN/delivery-example.md)), and [full ABAP source](skills/abap-review-standards/examples/z_demo_delivery.abap). The fixture's expected results require target-system verification.
+
 ### Installation prompt for any Agent
 
 Copy the following prompt into the Agent you use. It installs this Skill for that Agent, inventories only its own ARC-1 connections, and offers ARC-1 setup as an optional step. The Agent must check its own supported installation method.

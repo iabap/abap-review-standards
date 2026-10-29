@@ -1,5 +1,7 @@
 # ABAP engineering guidance
 
+For an implementation task, follow [requirement-to-delivery workflow](delivery-workflow.md), including the complete example and evidence-based correction loop.
+
 Use this reference when implementing, debugging, or modernizing code. Preserve the existing public contract unless the task explicitly changes it. Adapt design advice to the architecture, release, and project conventions rather than imposing a new framework.
 
 ## Design and dependencies
