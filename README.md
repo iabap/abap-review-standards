@@ -25,7 +25,7 @@ Copy the following prompt into the Agent you use. It installs this Skill for tha
 
 安装后按 Skill 的 ARC-1 指南，只读盘点**当前 Agent 自己管理的** MCP 连接及其生效范围，不扫描其他 Agent 的配置目录。各 Agent 保留各自的 MCP 配置和安全开关；统一的是命名规则与本机连接清单，不是配置文件。统一别名使用 `ARC-<自定义名称>-<环境>-<客户端>`，自定义名称由我指定（例如公司英文简称），不要把 SID 自动当成名称；SID 只在具体任务需要时另行核实，不作为每次会话选择连接的额外闸门。把当前 Agent 的现有名称、统一别名、环境、SID/客户端的证据状态、启动版本和安全开关登记到本机索引 `~/.abap-review-standards/arc-1-connections.json`，保留其他 Agent 已登记的条目，但不要替它们修改或核实配置。缺失或无法核实的信息写 `UNKNOWN` / `not verified`。索引不进入仓库，不记录凭据或完整连接串；不要直接重命名、合并、覆盖已有连接或更改安全开关。以后我说“列出 ARC-1 连接”时，请重新读取**你自己的**实际配置，与索引比对后给我一张清单；其他 Agent 的条目仅显示其上次登记状态和时间，不能称为本次已核实。不要仅凭连接名称或 URL 声称已核实目标 SID/客户端。
 
-ARC-1 是可选的，请在 Skill 安装成功后询问我是否也要在**当前 Agent**安装或新增连接。若我选择配置，先核对当前 Agent 及其版本支持的 MCP 设置方式与 ARC-1 官方安装文档，复用或扩充当前 Agent 的现有连接，避免重复。新连接按我指定的自定义名称、环境和客户端命名，并逐个核对配置目标；若要调整旧名称，先列出具体映射与受影响的引用，让我选择后再备份修改。不要从其他 Agent 复制 MCP 配置或凭据；凭据只通过本机受保护的配置或认证界面录入，不在聊天、仓库或日志中展示。默认保持只读，不为测试连接而开启 SAP 写入、激活、传输修改、自由 SQL 或业务数据预览。配置后仅做安全的只读连接检查。每次新 SAP 会话先弹框列出当前 Agent 的连接名、环境和客户端，请我明确选择；无法弹框时在聊天中询问。不要为会话确认另连 ADT 查找 SID/客户端；若所选客户端与本机实际配置不符或目标不清楚，先停止并澄清。如果当前 Agent 不支持 ARC-1 所需的 MCP 方式，请说明限制和可行替代方案，不要改动既有 SAP 连接。
+ARC-1 是可选的，请在 Skill 安装成功后询问我是否也要在**当前 Agent**安装或新增连接。若我选择配置，先核对当前 Agent 及其版本支持的 MCP 设置方式与 ARC-1 官方安装文档，复用或扩充当前 Agent 的现有连接，避免重复。新连接按我指定的自定义名称、环境和客户端命名，并逐个核对配置目标；若要调整旧名称，先列出具体映射与受影响的引用，让我选择后再备份修改。不要从其他 Agent 复制 MCP 配置或凭据；凭据只通过本机受保护的配置或认证界面录入，不在聊天、仓库或日志中展示。默认保持只读，不为测试连接而开启 SAP 写入、激活、传输修改、自由 SQL 或业务数据预览。配置后仅做安全的只读连接检查。以后处理 SAP 任务时，从我的请求和当前 Agent 实际生效的配置确定连接及客户端；目标唯一时直接使用，不要每次弹框或重复询问客户端。只有多个候选、客户端配置缺失、目标变化或冲突时才询问。不要为此另连 ADT 查找 SID/客户端；标明配置值与后端核实事实的区别。如果当前 Agent 不支持 ARC-1 所需的 MCP 方式，请说明限制和可行替代方案，不要改动既有 SAP 连接。
 ```
 
 Clone this repository with your normal GitHub authentication. Copy `skills/abap-review-standards` into the user skill directory of the Agent you use. Each Agent should use its documented skill directory. Project rules remain in the project.
@@ -36,7 +36,7 @@ To request an update from another Agent, copy the prompt in [self-update.md](ski
 
 Formatting defaults and formatter scope are documented in [formatting.md](skills/abap-review-standards/references/formatting.md). Project or team formatter settings take precedence.
 
-The optional [ARC-1 connector guide](skills/abap-review-standards/references/arc-1.md) ([Chinese](skills/abap-review-standards/references/zh-CN/arc-1.md)) covers Agent-owned connections with a shared local inventory, connection naming, per-session target confirmation, scheduled updates, and version-aware function-group troubleshooting. Core review rules do not depend on ARC-1.
+The optional [ARC-1 connector guide](skills/abap-review-standards/references/arc-1.md) ([Chinese](skills/abap-review-standards/references/zh-CN/arc-1.md)) covers Agent-owned connections with a shared local inventory, connection naming, automatic routing when the configured target is unambiguous, scheduled updates, and version-aware function-group troubleshooting. Core review rules do not depend on ARC-1.
 
 For a human-facing overview of what classic SAP GUI Workbench and ARC-1 can do, see the [capability comparison](skills/abap-review-standards/references/arc-1-capabilities.md) ([Chinese](skills/abap-review-standards/references/zh-CN/arc-1-capabilities.md)). Agents use their running ARC-1 tool schema and target-system evidence instead of this snapshot.
 
