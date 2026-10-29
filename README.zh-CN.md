@@ -4,6 +4,10 @@
 
 ## 中文对照入口
 
+- [普通 FM 与函数组](skills/abap-review-standards/references/zh-CN/function-modules.md)
+- [接口与 JSON](skills/abap-review-standards/references/zh-CN/interface-json.md)
+- [批处理、重试与共享状态建议](skills/abap-review-standards/references/zh-CN/batch-state.md)
+
 - [按开发类型选择规范](skills/abap-review-standards/references/zh-CN/development-profiles.md)
 - [经典报表、接口化与 FUNCTION ALV 习惯](skills/abap-review-standards/references/zh-CN/report-alv.md)
 

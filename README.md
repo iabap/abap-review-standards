@@ -6,6 +6,8 @@ Portable ABAP engineering and code review skill covering version-aware syntax, c
 
 ## Install
 
+Additional profiles: [ordinary FMs/function groups](skills/abap-review-standards/references/function-modules.md), [interfaces/JSON](skills/abap-review-standards/references/interface-json.md), and recommended [batch/retry/shared-state checks](skills/abap-review-standards/references/batch-state.md). Chinese counterparts are available from the [profile index](skills/abap-review-standards/references/zh-CN/development-profiles.md).
+
 Choose [development object defaults](skills/abap-review-standards/references/development-profiles.md) ([中文](skills/abap-review-standards/references/zh-CN/development-profiles.md)), including [classic report and FUNCTION ALV conventions](skills/abap-review-standards/references/report-alv.md) ([中文](skills/abap-review-standards/references/zh-CN/report-alv.md)).
 
 Implementation guidance: [requirement-to-delivery workflow](skills/abap-review-standards/references/delivery-workflow.md) ([中文](skills/abap-review-standards/references/zh-CN/delivery-workflow.md)), [complete example](skills/abap-review-standards/references/delivery-example.md) ([中文](skills/abap-review-standards/references/zh-CN/delivery-example.md)), and [full ABAP source](skills/abap-review-standards/examples/z_demo_delivery.abap). The fixture's expected results require target-system verification.

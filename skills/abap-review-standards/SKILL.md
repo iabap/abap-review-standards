@@ -15,6 +15,8 @@ If ARC-1 is configured or the user asks to inventory ARC-1 connections, read the
 
 ## Workflow
 
+For ordinary FMs/function groups, read [FM organization](references/function-modules.md); for payload adapters, read [interface/JSON contracts](references/interface-json.md). Small FMs may keep direct business assignments; choose local/global classes by actual reuse scope. Apply [batch/retry/state recommendations](references/batch-state.md) when volume or side effects warrant them. Their Chinese counterparts are linked from the development-profile index.
+
 Before implementation, select the [development object profile](references/development-profiles.md) ([Chinese](references/zh-CN/development-profiles.md)). For classic reports, read [report/ALV defaults](references/report-alv.md): procedural display shell, global typed service/contracts for interface reuse, detail/summary views, named memory handoff where needed, and function-module ALV with explicit action/selection scopes. Apply these as project-adjustable design defaults, not universal syntax rules.
 
 For implementation or substantive refactoring, follow [requirement-to-delivery workflow](references/delivery-workflow.md) ([Chinese](references/zh-CN/delivery-workflow.md)): define acceptance, verify dependencies, implement, inspect real results, correct failures and record delivery evidence. Use the [complete synthetic example](references/delivery-example.md) when a runnable teaching fixture helps. Read the applicable references before coding; do not claim completion from a checklist alone.
