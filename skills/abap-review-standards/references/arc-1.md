@@ -1,6 +1,6 @@
 # ARC-1 connector guide (optional)
 
-Use this guide only when an agent connects to SAP through ARC-1. The core ABAP rules work with ADT, SAP GUI, other approved MCP servers, or manual evidence. ARC-1 commands and tool names can change: check the [release notes](https://docs.arc-1-mcp.com/release-notes/), [local setup](https://docs.arc-1-mcp.com/local-development/), [updating](https://docs.arc-1-mcp.com/updating/), and [tool reference](https://docs.arc-1-mcp.com/tools/) for the installed version. This guide was reviewed against ARC-1 1.9.0 documentation on 2026-10-26; it does not certify a particular SAP release.
+Use this guide only when an agent connects to SAP through ARC-1. The [capability comparison](arc-1-capabilities.md) ([Chinese](zh-CN/arc-1-capabilities.md)) is a human-readable snapshot, not an Agent tool-selection rule. The core ABAP rules work with ADT, SAP GUI, other approved MCP servers, or manual evidence. ARC-1 commands and tool names can change: check the [release notes](https://docs.arc-1-mcp.com/release-notes/), [local setup](https://docs.arc-1-mcp.com/local-development/), [updating](https://docs.arc-1-mcp.com/updating/), and [tool reference](https://docs.arc-1-mcp.com/tools/) for the installed version. This guide was reviewed against ARC-1 1.9.0 documentation on 2026-10-26; it does not certify a particular SAP release.
 
 ## Install and identify the running version
 

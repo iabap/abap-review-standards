@@ -38,6 +38,8 @@ Formatting defaults and formatter scope are documented in [formatting.md](skills
 
 The optional [ARC-1 connector guide](skills/abap-review-standards/references/arc-1.md) ([Chinese](skills/abap-review-standards/references/zh-CN/arc-1.md)) covers Agent-owned connections with a shared local inventory, connection naming, per-session target confirmation, scheduled updates, and version-aware function-group troubleshooting. Core review rules do not depend on ARC-1.
 
+For a human-facing overview of what classic SAP GUI Workbench and ARC-1 can do, see the [capability comparison](skills/abap-review-standards/references/arc-1-capabilities.md) ([Chinese](skills/abap-review-standards/references/zh-CN/arc-1-capabilities.md)). Agents use their running ARC-1 tool schema and target-system evidence instead of this snapshot.
+
 ## Maintenance
 
 The maintainer checks upstream sources weekly and publishes only reviewed changes. See [maintenance.md](skills/abap-review-standards/references/maintenance.md) and [UPSTREAM.md](sources/UPSTREAM.md). The skill guides development, formatting, and review; only a syntax check in the target ABAP system can confirm compilation for that release.

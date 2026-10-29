@@ -32,6 +32,7 @@
 - [规范维护](skills/abap-review-standards/references/zh-CN/maintenance.md)
 - [复制给其他 Agent 的更新提示词](skills/abap-review-standards/references/zh-CN/self-update.md)
 - [ARC-1 连接、更新与函数组排查](skills/abap-review-standards/references/zh-CN/arc-1.md)
+- [ARC-1 与 SAP GUI 开发能力对照（供人查看）](skills/abap-review-standards/references/zh-CN/arc-1-capabilities.md)
 
 英文 [SKILL.md](skills/abap-review-standards/SKILL.md) 和英文 references 是维护基准；中文文件逐项对照，规则变化时应同步修改。语言版本、项目约定及目标系统的实际定义仍决定某条规则是否适用。
 

@@ -17,4 +17,6 @@ Other Agent repositories can be added when their owner and URL are known. Do not
 
 ARC-1 optional adapter reviewed 2026-10-26 against [release notes](https://docs.arc-1-mcp.com/release-notes/), [local setup](https://docs.arc-1-mcp.com/local-development/), [updating](https://docs.arc-1-mcp.com/updating/), and [tool reference](https://docs.arc-1-mcp.com/tools/) for the documented 1.9.0 tool surface. Recheck after every ARC-1 release; a documented capability still requires target-system verification.
 
+Human-facing ARC-1/SAP GUI capability comparison reviewed 2026-10-29 against the live [ARC-1 tool reference](https://docs.arc-1-mcp.com/tools/), [SAP Screen Painter](https://help.sap.com/docs/ABAP_PLATFORM_NEW/bd833c8355f34e96a6e83096b38bf192/d1801b50454211d189710000e8322d00.html), and [SAP Menu Painter](https://help.sap.com/docs/ABAP_PLATFORM_NEW/bd833c8355f34e96a6e83096b38bf192/d1801ce8454211d189710000e8322d00.html). It is not a substitute for the running connector schema or target-system checks.
+
 Identity clarification checked 2026-10-26: the ARC-1 tool reference states that `SAPRead(type="SYSTEM")` does not return SID or client. Connection configuration and actual SAP identity require separate checks.

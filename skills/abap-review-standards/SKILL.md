@@ -11,7 +11,7 @@ Chinese parallel guide: [Chinese overview](references/zh-CN/overview.md). Keep i
 
 To update an installed copy on another machine or Agent, use the copyable [self-update prompt](references/self-update.md) ([Chinese](references/zh-CN/self-update.md)).
 
-If ARC-1 is configured or the user asks to inventory ARC-1 connections, read the optional [ARC-1 guide](references/arc-1.md) ([Chinese](references/zh-CN/arc-1.md)) for setup, Agent-owned connections with a shared local inventory, connection selection, upgrades, and function-group version checks. At the start of each new SAP work session, use an interactive picker when available (otherwise chat) to have the user select and confirm the configured connection and client. Do not separately connect to ADT to rediscover SID/client for this step. Before any code change, recheck the selected entry's effective local configuration. Do not infer DEV/QAS/PRD from a server label alone.
+If ARC-1 is configured or the user asks to inventory ARC-1 connections, read the optional [ARC-1 guide](references/arc-1.md) ([Chinese](references/zh-CN/arc-1.md)). Choose tools from the running ARC-1 schema and target-system response, not a static capability table. At the start of each new SAP work session, use an interactive picker when available (otherwise chat) to have the user select and confirm the configured connection and client. Do not separately connect to ADT to rediscover SID/client for this step. Before any code change, recheck the selected entry's effective local configuration. Do not infer DEV/QAS/PRD from a server label alone.
 
 ## Workflow
 

@@ -1,6 +1,6 @@
 # ARC-1 连接指南（可选）
 
-只有通过 ARC-1 连接 SAP 时才使用本指南。核心 ABAP 规范同样适用于 ADT、SAP GUI、其他合规连接器或人工核验。命令与工具参数会随版本变化；使用前核对[发行说明](https://docs.arc-1-mcp.com/release-notes/)、[本地安装](https://docs.arc-1-mcp.com/local-development/)、[更新指南](https://docs.arc-1-mcp.com/updating/)和[工具参考](https://docs.arc-1-mcp.com/tools/)。本文件于 2026-10-26 按 ARC-1 1.9.0 文档复核，不代表任何目标 SAP 版本已获验证。
+只有通过 ARC-1 连接 SAP 时才使用本指南。[能力对照表](arc-1-capabilities.md)（[英文](../arc-1-capabilities.md)）是供人阅读的快照，不是 Agent 的工具选择规则。核心 ABAP 规范同样适用于 ADT、SAP GUI、其他合规连接器或人工核验。命令与工具参数会随版本变化；使用前核对[发行说明](https://docs.arc-1-mcp.com/release-notes/)、[本地安装](https://docs.arc-1-mcp.com/local-development/)、[更新指南](https://docs.arc-1-mcp.com/updating/)和[工具参考](https://docs.arc-1-mcp.com/tools/)。本文件于 2026-10-26 按 ARC-1 1.9.0 文档复核，不代表任何目标 SAP 版本已获验证。
 
 ## 下载安装与实际运行版本
 
