@@ -4,6 +4,9 @@
 
 ## 中文对照入口
 
+- [按开发类型选择规范](skills/abap-review-standards/references/zh-CN/development-profiles.md)
+- [经典报表、接口化与 FUNCTION ALV 习惯](skills/abap-review-standards/references/zh-CN/report-alv.md)
+
 - [从需求到可交付程序](skills/abap-review-standards/references/zh-CN/delivery-workflow.md)
 - [完整示例与失败修正练习](skills/abap-review-standards/references/zh-CN/delivery-example.md)，附[完整 ABAP 源码](skills/abap-review-standards/examples/z_demo_delivery.abap)
 

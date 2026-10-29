@@ -14,6 +14,8 @@ Confirm the selected environment/client and permitted operations. Read the actua
 
 ## 3. Design the smallest complete change
 
+Select the [object-specific profile](development-profiles.md) and apply its architectural and interaction defaults before coding. In particular, report/interface reuse and ALV selection behavior require explicit design beyond syntax review.
+
 Describe data flow from input through authorization, selection, business rules and output. State join cardinality, table keys, row bounds, error propagation, lock/LUW ownership and cleanup where they matter. Reuse verified project APIs. Keep calculation reusable and presentation separate when practical; avoid frameworks introduced only for a small change. Specify a meaningful verification path before coding.
 
 ## 4. Implement and inspect

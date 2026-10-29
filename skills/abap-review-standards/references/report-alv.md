@@ -1,0 +1,52 @@
+# Classic report and ALV development profile
+
+Use for classic on-premise SAP GUI reports when the project supports this style. Default to procedural report events/FORMs for orchestration and display, with reusable processing and public types in global classes/interfaces. Prefer function-module ALV, such as REUSE_ALV_GRID_DISPLAY or its LVC variant after verifying the target signature. Do not substitute SALV or a fully object-oriented UI by habit. Existing framework/project requirements may justify another design; classic APIs are not assumed available or released in ABAP Cloud.
+
+## Architecture that permits an independent interface
+
+| Layer | Responsibility |
+| --- | --- |
+| Shared interface or global class | Define typed selection/request, detail, summary, messages and result; stable business keys and named memory IDs. Use existing DDIC types when appropriate. |
+| Reusable service | Read data, validate, calculate/enrich, produce detail/summary/errors. No ALV, selection-screen globals, modal messages or implicit caller transaction commit. |
+| REPORT / includes | Selection screen and labels, request mapping, service invocation, display mode, field catalog/layout, PF-STATUS and callbacks. FORM routines may orchestrate these UI tasks; do not duplicate SQL/calculation here. |
+| Optional RFC / HTTP / job adapter | Map input to the same typed request and return/serialize the same result. Apply protocol authorization and error mapping. Do not reimplement report calculations. |
+
+Local classes/interfaces alone do not establish a separately callable contract. When another program must call the logic directly, provide appropriately scoped global objects and verified public types. Name and package new objects according to the project. Do not create an RFC or expose a service until requested.
+
+Plan selection -> typed request -> shared service -> typed result -> detail/summary ALV. A separate adapter calls that same service. Headless calls must not open a screen. Normalize empty ranges, key dates, currencies and organizational scope in the request contract. Decide detail grain, summary keys, drilldown mapping and message severity before coding. Expose both detail and summary by default; if one is inapplicable, document that decision instead of inventing a meaningless total. Reconcile summary to detail per currency/unit; never sum incompatible currencies.
+
+## State and cross-program handoff
+
+Define stable names centrally, for example a public constant c_memory_result or a deliberately parameterized memory-ID variable in the shared class/interface. Callers pass the ID through a variable instead of repeating string literals. Prefer typed request/result parameters for normal service calls. If an existing program needs EXPORT/IMPORT TO MEMORY, define payload names/types, producer, consumer, request correlation, overwrite rules and cleanup ownership. Clear receiving state and check IMPORT success; missing/stale payload is an explicit error, not an empty success. Scope IDs for repeated/nested calls; avoid mutable global class attributes as a hidden multi-request context.
+
+ABAP memory is only a compatible local call-chain handoff, not an RFC/HTTP/cross-user durable interface. Verify session behavior for the actual caller. Free only the owned memory ID at the agreed completion point, preserving unrelated data. Do not introduce a SUBMIT/memory bridge if direct typed service reuse already satisfies the requirement.
+
+## FUNCTION ALV display and actions
+
+Keep summary and detail field catalogs, layout variants and selection state distinct. Provide a deliberate way to switch summary/detail, refresh and drill into the underlying business rows where applicable. Bind currency/unit references, labels, keys and totals correctly. Maintain PF-STATUS and callback routing with the report; callbacks dispatch to business services, not long business algorithms. Verify the target's function parameters, callback forms and GUI status exist before claiming a runnable ALV.
+
+For row-action reports, include these selection controls alongside the requested business actions:
+
+| Control | Required behavior |
+| --- | --- |
+| Select all | Select all eligible loaded business rows in the explicitly stated scope; show the scope/count. |
+| Deselect all | Clear selection within that same stated scope. |
+| Select visible rows | Select eligible business rows remaining after the current ALV filter, across the filtered result, not merely the scrolled viewport. |
+| Deselect visible rows | Clear selection of those filtered business rows without changing hidden rows. |
+
+Agree different scope semantics if the project uses them and label buttons accordingly. Display-only reports do not need irrelevant selection actions. Before a business action, synchronize pending checkbox/cell edits using the verified grid facilities; derive selected business keys and validate eligibility/authorization again. Treat display row positions as UI state, not business identity. Map sorted/filtered rows back to stable keys; exclude subtotal/header rows. Define whether previously selected hidden rows participate, and make the action scope/count visible before a consequential operation.
+
+Preserve selected keys after harmless display refresh when valid; clear or reconcile them when data is requeried or mode changes. Refresh result/status columns after actions. Handle no selection, all rows filtered out, invalid selection and partial failure explicitly. A callback does not own COMMIT merely because it received a button event.
+
+## Acceptance for this development type
+
+- The same request produces matching service and report detail/summary; an interface can reuse the service without a GUI.
+- Sorting/filtering followed by visible selection acts on the expected business keys. Hidden, subtotal, ineligible and duplicate rows are covered.
+- Pending checkbox edits are honored; select/deselect, detail/summary switching, drilldown and refresh behave as labeled.
+- Business actions recheck authority/state and report individual outcomes, including partial failures and repeat clicks.
+- Memory handoff, if used, covers absent/stale payload, consecutive calls, ID ownership and cleanup.
+- Validate actual ALV interaction when authorized. Static source inspection does not prove toolbar/filter behavior.
+
+The [synthetic calculation example](delivery-example.md) only illustrates result checking; it is not the architecture template for this profile.
+
+Technical references: [SAP ALV callback example](https://help.sap.com/docs/btp/ABAP/3353526340.html) and [ABAP memory clusters](https://help.sap.com/saphelp_autoid2007/helpdata/en/fc/eb3bc4358411d1829f0000e829fbfe/content.htm). These explain mechanisms, not target availability or a mandatory project design.

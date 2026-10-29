@@ -15,6 +15,8 @@ If ARC-1 is configured or the user asks to inventory ARC-1 connections, read the
 
 ## Workflow
 
+Before implementation, select the [development object profile](references/development-profiles.md) ([Chinese](references/zh-CN/development-profiles.md)). For classic reports, read [report/ALV defaults](references/report-alv.md): procedural display shell, global typed service/contracts for interface reuse, detail/summary views, named memory handoff where needed, and function-module ALV with explicit action/selection scopes. Apply these as project-adjustable design defaults, not universal syntax rules.
+
 For implementation or substantive refactoring, follow [requirement-to-delivery workflow](references/delivery-workflow.md) ([Chinese](references/zh-CN/delivery-workflow.md)): define acceptance, verify dependencies, implement, inspect real results, correct failures and record delivery evidence. Use the [complete synthetic example](references/delivery-example.md) when a runnable teaching fixture helps. Read the applicable references before coding; do not claim completion from a checklist alone.
 
 1. Identify the task, target SID/client or ABAP environment, release, language version, and changed objects. If unknown, mark release-dependent conclusions `not verified`.
