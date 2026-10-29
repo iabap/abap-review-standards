@@ -1,5 +1,7 @@
 # ABAP engineering guidance
 
+For new fields and reusable business types, apply [DDIC modeling](ddic-modeling.md); object/field/parameter names follow [naming conventions](naming.md).
+
 Select the [development profile](development-profiles.md) before design. For classic reports, follow [report/ALV conventions](report-alv.md); the synthetic calculation fixture is not a report architecture template.
 
 For an implementation task, follow [requirement-to-delivery workflow](delivery-workflow.md), including the complete example and evidence-based correction loop.

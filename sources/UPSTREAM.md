@@ -1,5 +1,7 @@
 # Reviewed upstream sources
 
+DDIC modeling sources reviewed 2026-10-29: [domains](https://help.sap.com/saphelp_snc70/helpdata/en/cf/21ede5446011d189700000e8322d00/content.htm), [currency/quantity references](https://help.sap.com/saphelp_snc70/helpdata/en/cf/21ea5d446011d189700000e8322d00/content.htm), and [existing-field changes](https://help.sap.com/docs/PRODUCT_ID/6f3c662f6c4b1014b3c1f279a90f707f/cf21ec0a446011d189700000e8322d00.html). The mandatory elementary-field element/domain chain and naming fallbacks are adopted project conventions; these sources describe mechanisms, not universal syntax requirements. Check target release and actual definitions.
+
 Core sources checked 2026-10-13; formatting sources reviewed 2026-10-26. Recheck weekly and record substantive changes in commits.
 
 | Source | Purpose |

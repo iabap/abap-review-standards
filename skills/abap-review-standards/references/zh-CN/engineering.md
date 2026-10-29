@@ -1,5 +1,7 @@
 # ABAP 工程实践
 
+新增字段及可复用业务类型按[DDIC 建模](ddic-modeling.md)处理；对象、字段和参数按[命名规范](naming.md)命名。
+
 设计前先选择[开发对象类型](development-profiles.md)。经典报表按[报表与 ALV 约定](report-alv.md)实现；内存计算夹具不作为报表架构模板。
 
 实现任务按[从需求到可交付程序](delivery-workflow.md)执行，其中包含完整示例及按证据修正失败的循环。

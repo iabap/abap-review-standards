@@ -6,6 +6,8 @@ Portable ABAP engineering and code review skill covering version-aware syntax, c
 
 ## Install
 
+Data modeling: [DDIC tables/structures/elements/domains](skills/abap-review-standards/references/ddic-modeling.md) and [object/field/FM naming](skills/abap-review-standards/references/naming.md), with Chinese counterparts in the [Chinese index](README.zh-CN.md).
+
 Additional profiles: [ordinary FMs/function groups](skills/abap-review-standards/references/function-modules.md), [interfaces/JSON](skills/abap-review-standards/references/interface-json.md), and recommended [batch/retry/shared-state checks](skills/abap-review-standards/references/batch-state.md). Chinese counterparts are available from the [profile index](skills/abap-review-standards/references/zh-CN/development-profiles.md).
 
 Choose [development object defaults](skills/abap-review-standards/references/development-profiles.md) ([中文](skills/abap-review-standards/references/zh-CN/development-profiles.md)), including [classic report and FUNCTION ALV conventions](skills/abap-review-standards/references/report-alv.md) ([中文](skills/abap-review-standards/references/zh-CN/report-alv.md)).

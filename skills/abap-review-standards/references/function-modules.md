@@ -1,5 +1,7 @@
 # Function modules and function groups
 
+New function groups, FMs and parameters follow [naming conventions](naming.md); shared DDIC signature types follow [DDIC modeling](ddic-modeling.md).
+
 These are adopted development defaults, configurable by project and target platform. They complement the [report profile](report-alv.md); a small FM does not require the same global service architecture as a report intended for cross-program reuse.
 
 ## Code organization

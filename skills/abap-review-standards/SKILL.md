@@ -15,6 +15,8 @@ If ARC-1 is configured or the user asks to inventory ARC-1 connections, read the
 
 ## Workflow
 
+For tables, structures, table types, data elements or domains, read [DDIC modeling](references/ddic-modeling.md) and [naming](references/naming.md). Elementary business fields must have a verified data-element/domain chain; reuse semantically suitable standard/existing objects, otherwise create custom ones. Apply supported composite/reference typing explicitly. New repository objects, fields and FM parameters follow project naming or the documented fallback patterns.
+
 For ordinary FMs/function groups, read [FM organization](references/function-modules.md); for payload adapters, read [interface/JSON contracts](references/interface-json.md). Small FMs may keep direct business assignments; choose local/global classes by actual reuse scope. Apply [batch/retry/state recommendations](references/batch-state.md) when volume or side effects warrant them. Their Chinese counterparts are linked from the development-profile index.
 
 Before implementation, select the [development object profile](references/development-profiles.md) ([Chinese](references/zh-CN/development-profiles.md)). For classic reports, read [report/ALV defaults](references/report-alv.md): procedural display shell, global typed service/contracts for interface reuse, detail/summary views, named memory handoff where needed, and function-module ALV with explicit action/selection scopes. Apply these as project-adjustable design defaults, not universal syntax rules.

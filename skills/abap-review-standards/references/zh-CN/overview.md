@@ -8,6 +8,8 @@
 
 ## 工作流程
 
+新增表、结构、表类型、数据元素和域先阅读[DDIC 建模](ddic-modeling.md)；基础业务字段保留元素/域引用链。对象、字段和 FM 参数命名见[命名规范](naming.md)。
+
 普通 FM/函数组阅读[FM 开发约定](function-modules.md)，报文适配阅读[接口与 JSON](interface-json.md)；小型 FM 可以直接做业务赋值，按实际复用范围选择本地/全局类。批量或有副作用任务按需采用[批处理/重试/状态建议](batch-state.md)。
 
 先按[开发类型](development-profiles.md)选择约定；经典报表阅读[报表与 ALV 规范](report-alv.md)，采用可复用处理与过程式展示编排，明确明细/汇总、接口化和按钮行为。

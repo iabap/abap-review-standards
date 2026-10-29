@@ -4,6 +4,9 @@
 
 ## 中文对照入口
 
+- [DDIC 表、结构、表类型、数据元素与域](skills/abap-review-standards/references/zh-CN/ddic-modeling.md)
+- [对象、字段、FM 与参数命名规范](skills/abap-review-standards/references/zh-CN/naming.md)
+
 - [普通 FM 与函数组](skills/abap-review-standards/references/zh-CN/function-modules.md)
 - [接口与 JSON](skills/abap-review-standards/references/zh-CN/interface-json.md)
 - [批处理、重试与共享状态建议](skills/abap-review-standards/references/zh-CN/batch-state.md)

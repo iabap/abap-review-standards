@@ -1,5 +1,7 @@
 # Complete example: inspect details, totals and rejected rows
 
+The local built-in types in this isolated teaching fixture are an explicit demonstration exception. Production business fields follow the [DDIC element/domain rule](ddic-modeling.md) and [naming profile](naming.md); do not copy these fixture types as production modeling defaults.
+
 Source: [z_demo_delivery.abap](../examples/z_demo_delivery.abap). This is a complete classic executable report with a local typed service and synthetic input; it has no database, external API, commit or transport calls. It is a portable teaching fixture, not a production financial algorithm. The source was not compiled or executed in a target SAP system during publication. Verify the target's classic-report support and syntax before an authorized install/run; it is not an ABAP Cloud class-run example.
 
 ## Requirement and decisions
