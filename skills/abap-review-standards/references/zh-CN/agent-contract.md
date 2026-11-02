@@ -22,6 +22,8 @@
 | ALV-01 | D | 经典 GUI 报表采用函数式 ALV，操作及选择范围明确。 |
 | FM-01 | D | function-modules.md：小型 FM 保持直接，按复用范围与复杂度选本地/全局类。 |
 | NAME-01 | D | 保留项目名称/契约，没有约定时再用 naming.md。 |
+| RFC-01 | D | 新增远程接口 FM 按 naming.md 带 RFC 标识；已有外部名称需明确迁移决定。 |
+| FORMAT-01 | D | formatting.md：SQL/不同内表处理分组空行分隔；查询及同一结果内表的准备操作可放一起。 |
 | CONTRACT-01 | D | 按任务大小明确结果、消息、计数及请求模式语义。 |
 | INPUT-01 | D | 涉及选择、文件和配置时按 input-output.md 明确其行为。 |
 | COMPAT-01 | M | 既有公开契约仅在范围包含其变更时修改，交付包含全部变更依赖。 |

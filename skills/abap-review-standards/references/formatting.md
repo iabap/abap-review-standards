@@ -11,7 +11,33 @@ Use these defaults when a project has no established style. A project or team fo
 - Separate logical steps with a single blank line where it helps reading. Avoid decorative separators, trailing whitespace, and multiple blank lines that add no structure. Preserve meaningful comments near the code they explain.
 - Formatting must not silently rename identifiers, reorder logic, replace language constructs, change SQL, or alter comments. Treat those as separate refactoring changes requiring their own review.
 
-## Tools and scope
+## SQL and internal-table blocks
+
+- Separate independent SQL statements with one blank line, including queries within the same TRY/IF. Put SELECT, FROM, FOR ALL ENTRIES, WHERE and INTO clauses on separate lines when present; indent continued predicates consistently rather than crowding multiple clauses onto one line.
+- Keep a query and its immediate preparation of the same result table (for example SORT or necessary deduplication) together without a required blank line. Before the next independent query or processing a different-content table, insert one blank line. Separate groups for different internal tables even when their statements are short; keep adjacent assignments to the same row together when they form one step.
+- Do not regroup by moving SQL/SORT/DELETE across checks, exceptions or other statements. Preserve order, predicates, sort keys, duplicate behavior and sy-subrc timing. This is layout guidance, not permission to change data handling.
+
+Schematic layout only; source/field names below are fictitious and not runnable target code:
+
+```abap
+SELECT field_a
+  FROM source_a
+  INTO TABLE @lt_a.
+SORT lt_a BY field_a.
+
+SELECT field_b
+  FROM source_b
+  INTO TABLE @lt_b.
+SORT lt_b BY field_b.
+
+LOOP AT lt_input INTO ls_input.
+  " One business-processing step
+ENDLOOP.
+```
+
+After a formatter run, inspect whether these logical blank lines remain. If the formatter cannot preserve them, adjust the approved layout settings or restore the boundaries in the changed block. Do not claim token-only formatting proves runtime equivalence.
+
+## Formatter tools and scope
 
 - In ADT, use the ABAP Source Formatter / Pretty Printer with the project's settings. The formatter can operate on a selected block or a whole source object; prefer the selected changed block during a functional edit.
 - ABAP cleaner can apply a team-approved profile for layout and other cleanup rules. Its `essential` or `default` profile is a starting point, not a mandatory universal profile. Keep the selected profile and tool version stable within a project; review newly enabled rules before applying an update.

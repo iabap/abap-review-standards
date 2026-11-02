@@ -15,6 +15,8 @@ If ARC-1 is configured or the user asks to inventory ARC-1 connections, read the
 
 ## Workflow
 
+For new remotely invoked interface FMs, include an RFC name token per [naming](references/naming.md) while preserving existing external contracts. For layout, [formatting](references/formatting.md) requires blank lines between independent SQL/different-table blocks; a query and its immediate result-table SORT may stay together.
+
 Read the [Agent execution contract](references/agent-contract.md) ([Chinese](references/zh-CN/agent-contract.md)) first: apply mandatory/default/recommended rule levels, give a short object design, resolve concrete conflicts, and report rule-linked evidence. Use [structural templates](references/implementation-templates.md) ([Chinese](references/zh-CN/implementation-templates.md)) rather than copying the isolated calculation fixture as production architecture.
 
 For reusable results, business actions or changes to existing contracts, read [results/actions/compatibility](references/business-operations.md) ([Chinese](references/zh-CN/business-operations.md)). For selection parameters, execution modes, configuration or file import/export, read [input/output conventions](references/input-output.md) ([Chinese](references/zh-CN/input-output.md)). Apply only relevant sections and preserve simple existing contracts.

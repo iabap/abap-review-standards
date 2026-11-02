@@ -22,6 +22,8 @@ The current user's explicit instructions determine scope and can change prior co
 | ALV-01 | D | Function-module ALV and explicit action/selection scope for applicable classic GUI reports. |
 | FM-01 | D | function-modules.md: keep small FMs direct; select local/global classes by reuse and complexity. |
 | NAME-01 | D | Preserve project names/contracts; use naming.md only as fallback. |
+| RFC-01 | D | New remotely called interface FMs carry an RFC token under naming.md; existing external names require a migration decision. |
+| FORMAT-01 | D | formatting.md: separate SQL/table-processing groups with a blank line; a query and preparation of the same result table may remain together. |
 | CONTRACT-01 | D | Define result/message/count semantics and request modes, scaled to the task. |
 | INPUT-01 | D | input-output.md: selection, file and configuration behavior must be designed when those features apply. |
 | COMPAT-01 | M | Preserve an existing public contract unless its change is in scope; deliver all changed dependencies. |

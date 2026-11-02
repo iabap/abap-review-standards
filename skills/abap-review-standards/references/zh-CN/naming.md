@@ -15,7 +15,8 @@
 | 数据元素 | ZDE_<业务含义> | ZDE_REQUEST_STATE |
 | 域 | ZDM_<值域含义> | ZDM_REQUEST_STATE |
 | 函数组 | ZFG_<AREA>_<用途> | ZFG_DEMO_REQUEST |
-| 函数模块 | Z_<AREA>_<对象>_<动作> | Z_DEMO_REQUEST_VALIDATE |
+| 普通函数模块 | Z_<AREA>_<对象>_<动作> | Z_DEMO_REQUEST_VALIDATE |
+| 远程接口 FM | Z_RFC_<AREA>_<对象>_<动作> | Z_RFC_DEMO_REQUEST_SAVE |
 | 全局类 | ZCL_<AREA>_<职责> | ZCL_DEMO_REQUEST_SERVICE |
 | 全局接口 | ZIF_<AREA>_<契约> | ZIF_DEMO_REQUEST_TYPES |
 | 新建报表 | ZR_<AREA>_<用途> | ZR_DEMO_REQUEST_LIST |
@@ -23,6 +24,8 @@
 适配已有项目方案，包括 Y 前缀或注册命名空间，不另建冲突体系。明细/汇总后缀可在完整语义名称更清楚时调整。域/元素按可复用含义命名，不绑定第一个使用它的表；共享语义合适时，不为每个字段新建一个域。
 
 FM 用稳定对象加明确动作命名，如 READ、VALIDATE、CREATE、CANCEL，区分读取与修改；避免笼统的 PROCESS、DATA、TEST。名字中有 RFC 不能替代远程启用和接口兼容检查。函数组 Include 按真实生成/命名空间规则命名，不自行发明另一套前缀。
+
+新增、用于远程接口调用的 FM，名称应包含明确的 RFC 标识。保留项目已有基础前缀：例如 ZFM_ 项目可用 ZFM_<AREA>_RFC_<对象>_<动作>，虚构示例为 ZFM_DEMO_RFC_REQUEST_SAVE；同一项目固定一种标识位置。仅被 HTTP 适配器调用的本地 FM 不因此成为 RFC 端点，应按真实暴露契约标识。命名与远程启用、权限、参数兼容的核实分别处理。已有外部调用方的 FM 不自动改名；获授权后才规划调用方迁移或兼容包装。创建前核对目标名称长度及冲突。
 
 ## 字段与局部类型
 

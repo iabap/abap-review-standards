@@ -15,7 +15,8 @@ Use a short controlled functional area token where useful, and a stable English 
 | Data element | ZDE_<MEANING> | ZDE_REQUEST_STATE |
 | Domain | ZDM_<VALUE_SEMANTICS> | ZDM_REQUEST_STATE |
 | Function group | ZFG_<AREA>_<PURPOSE> | ZFG_DEMO_REQUEST |
-| Function module | Z_<AREA>_<OBJECT>_<ACTION> | Z_DEMO_REQUEST_VALIDATE |
+| Ordinary function module | Z_<AREA>_<OBJECT>_<ACTION> | Z_DEMO_REQUEST_VALIDATE |
+| Remote interface FM | Z_RFC_<AREA>_<OBJECT>_<ACTION> | Z_RFC_DEMO_REQUEST_SAVE |
 | Global class | ZCL_<AREA>_<RESPONSIBILITY> | ZCL_DEMO_REQUEST_SERVICE |
 | Global interface | ZIF_<AREA>_<CONTRACT> | ZIF_DEMO_REQUEST_TYPES |
 | New report | ZR_<AREA>_<PURPOSE> | ZR_DEMO_REQUEST_LIST |
@@ -23,6 +24,8 @@ Use a short controlled functional area token where useful, and a stable English 
 Adapt to existing project conventions, including Y or registered namespaces, rather than adding competing prefixes. Detail/summary suffixes are optional where the full semantic name is clearer. Domain/element names describe reusable meaning, not the first table that used them. Do not create a domain per field when shared semantics fit.
 
 Name FMs for a stable object and clear action (READ, VALIDATE, CREATE, CANCEL, etc.); distinguish read from mutation. Prefer specific purpose over PROCESS/DATA/TEST. Do not put RFC in a name as a substitute for checking remote enablement or interface compatibility. Function-group include names follow the actual generated/namespace rules; do not invent independent include prefixes.
+
+New FMs intended as remotely invoked interfaces include an explicit RFC token. Preserve the project's established base prefix: for example, a ZFM_ project may use ZFM_<AREA>_RFC_<OBJECT>_<ACTION>, such as ZFM_DEMO_RFC_REQUEST_SAVE. Select one documented placement per project. An HTTP adapter alone does not make a local FM an RFC endpoint; label according to the actual exposed contract. Naming is separate from verified remote enablement, authorization and parameter compatibility. Do not rename an existing externally called FM automatically; plan caller migration or a compatible wrapper only when authorized. Check target name length/collisions before creation.
 
 ## Fields and type names
 
