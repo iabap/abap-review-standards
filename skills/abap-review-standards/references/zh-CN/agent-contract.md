@@ -22,6 +22,7 @@
 | RESULT-01 | M | 不以空结果、上次载荷或虚假完成掩盖失败；按 business-operations.md、delivery-workflow.md 处理。 |
 | REPORT-01 | D | report-alv.md：过程式展示、可复用类型化处理，适用时提供明细/汇总。 |
 | ALV-01 | D | 经典 GUI 报表采用函数式 ALV，操作及选择范围明确。 |
+| ALV-DRILL-01 | M | ALV 有汇总展示就必须逐行穿透到组成明细，无论需求是否提出；按 report-alv.md 实现并勾稽验证。 |
 | FM-01 | D | function-modules.md：小型 FM 保持直接，按复用范围与复杂度选本地/全局类。 |
 | NAME-01 | D | 保留项目名称/契约，没有约定时再用 naming.md。 |
 | RFC-01 | D | 新增远程接口 FM 按 naming.md 带 RFC 标识；已有外部名称需明确迁移决定。 |

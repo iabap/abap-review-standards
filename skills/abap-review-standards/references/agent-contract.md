@@ -22,6 +22,7 @@ The current user's explicit instructions determine scope and can change prior co
 | RESULT-01 | M | No failure disguised as empty success, stale payload or fabricated completion. Apply business-operations.md and delivery-workflow.md. |
 | REPORT-01 | D | report-alv.md: procedural presentation, reusable typed processing and detail/summary where meaningful. |
 | ALV-01 | D | Function-module ALV and explicit action/selection scope for applicable classic GUI reports. |
+| ALV-DRILL-01 | M | Any ALV summary display requires row-specific drilldown to its contributing details, even if omitted from requirements; follow report-alv.md and verify reconciliation. |
 | FM-01 | D | function-modules.md: keep small FMs direct; select local/global classes by reuse and complexity. |
 | NAME-01 | D | Preserve project names/contracts; use naming.md only as fallback. |
 | RFC-01 | D | New remotely called interface FMs carry an RFC token under naming.md; existing external names require a migration decision. |

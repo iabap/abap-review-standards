@@ -17,6 +17,8 @@ For SAP development through ARC-1 or connection inventory/management (not routin
 
 ## Workflow
 
+Mandatory ALV-DRILL-01: any ALV summary display must support drilldown from the selected summary row to its contributing detail, even if the requirements omit it. Follow [report/ALV rules](references/report-alv.md); an all-detail view switch alone is insufficient.
+
 For ARC-1 function-group/module creation or failure, follow the [FUGR/FUNC runbook](references/arc-1-function-groups.md) ([Chinese](references/zh-CN/arc-1-function-groups.md)) before writes/retries: minimal group create, readback, then contained FM; diagnose errors by persisted state and stop blind retries. Do not abandon an agreed RFC architecture because of one failed create.
 
 Mandatory REPORT-TITLE-01: REPORT titles/descriptions use Chinese business description followed by the actual program name, for example 采购明细查询（ZR_DEMO_PURCHASE）; see [language texts](references/language-texts.md). Preserve technical identifiers.

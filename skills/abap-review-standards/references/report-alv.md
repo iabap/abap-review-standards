@@ -40,7 +40,9 @@ ABAP memory is only a compatible local call-chain handoff, not an RFC/HTTP/cross
 
 ## FUNCTION ALV display and actions
 
-Keep summary and detail field catalogs, layout variants and selection state distinct. Provide a deliberate way to switch summary/detail, refresh and drill into the underlying business rows where applicable. Bind currency/unit references, labels, keys and totals correctly. Maintain PF-STATUS and callback routing with the report; callbacks dispatch to business services, not long business algorithms. Verify the target's function parameters, callback forms and GUI status exist before claiming a runnable ALV.
+Keep summary and detail field catalogs, layout variants and selection state distinct. Provide deliberate summary/detail switching and refresh. Mandatory ALV-DRILL-01: whenever ALV displays aggregated results, implement drilldown from each summary business row to its contributing detail, even if the requirements omit it. A view switch showing all details alone does not satisfy row-specific drilldown. Bind currency/unit references, labels, keys and totals correctly. Maintain PF-STATUS and callback routing with the report; callbacks dispatch to business services, not long business algorithms. Verify the target's function parameters, callback forms and GUI status exist before claiming a runnable ALV.
+
+Use a labeled Chinese button, double-click or hotspot as appropriate. Resolve the chosen row by its complete grouping key (including currency/unit and other actual grouping dimensions), preserving original selection, authorization and relevant filters; never use a display row number as business identity after sorting/filtering. Prefer the same result snapshot; if details must be requeried, preserve the aggregation contract and reconcile, reporting data changes rather than silently showing unrelated/current data. Show only contributing rows, with a clear context and a return path preserving summary state. For subtotal/grand-total rows exposed as summaries, define the corresponding contributing set rather than treating them as ordinary indexed rows. Do not fabricate details when the data source only provides aggregates: report the blocker and obtain an explicit scope decision before claiming completion. A genuine new authorization or data-access need still requires approval.
 
 For row-action reports, include these selection controls alongside the requested business actions:
 
@@ -56,6 +58,8 @@ Agree different scope semantics if the project uses them and label buttons accor
 Preserve selected keys after harmless display refresh when valid; clear or reconcile them when data is requeried or mode changes. Refresh result/status columns after actions. Handle no selection, all rows filtered out, invalid selection and partial failure explicitly. A callback does not own COMMIT merely because it received a button event.
 
 ## Acceptance for this development type
+
+- For every summary grouping/mode, exercise row-specific drilldown even when absent from the requirements: reconcile contributing detail to the selected summary, test sorting/filtering, equal labels with different keys, currency/unit separation, subtotal/total behavior, no-match/change handling and return-to-summary state. Source review alone does not prove interactive drilldown.
 
 - The same request produces matching service and report detail/summary; an interface can reuse the service without a GUI.
 - Sorting/filtering followed by visible selection acts on the expected business keys. Hidden, subtotal, ineligible and duplicate rows are covered.

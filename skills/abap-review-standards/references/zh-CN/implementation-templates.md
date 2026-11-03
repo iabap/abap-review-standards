@@ -18,6 +18,7 @@ REPORT + 选定的 Include
   AT SELECTION-SCREEN：参数和联动校验
   START-OF-SELECTION：组装请求 → 调用服务 → 保留结果
   FORM 展示：按模式构造目录/布局 → 调用已核实 FUNCTION ALV
+    有汇总 → 必须逐条汇总行穿透到组成明细
   FORM 状态/回调：按钮路由与界面状态
     同步编辑 → 映射业务键 → 服务动作 → 刷新
 可选接口/作业适配

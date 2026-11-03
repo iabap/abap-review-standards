@@ -18,6 +18,7 @@ REPORT + chosen includes
   AT SELECTION-SCREEN: parameter and cross-field checks
   START-OF-SELECTION: build request -> call service -> retain result
   FORM display: mode-specific catalog/layout -> verified FUNCTION ALV
+    summary present -> mandatory per-summary-row contributing-detail drilldown
   FORM status/callback: button routing and UI state
     synchronize edits -> resolve keys -> service action -> refresh
 Optional interface/job adapter
