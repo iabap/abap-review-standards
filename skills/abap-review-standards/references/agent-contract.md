@@ -33,6 +33,19 @@ The current user's explicit instructions determine scope and can change prior co
 
 Keep these IDs stable; references remain the detailed source. New advice is not mandatory just because it was added to a file.
 
+## Accurate requirements and efficient execution
+
+Apply these as execution defaults within the existing authorization and rule levels; they add no approval gate.
+
+- Turn the request into a concrete outcome, change boundary and observable acceptance. Reuse delivery-workflow.md for detailed acceptance; a small fix needs only a short statement. For example, renaming a connection means changing the existing name, with a diff showing that connection settings are preserved.
+- Reuse agreed decisions and relevant project context before asking again. Treat historical notes as discovery hints; verify current files, configuration and target-system facts when they determine correctness. Ask only when an unresolved answer changes behavior, compatibility, target or authorization; continue independent work while waiting.
+- Resolve the uncertainty that could change the solution first. Inspect exact local files for local facts and use the selected SAP system for system-dependent facts. Start with focused search and relevant source/dependencies; broaden when evidence warrants it. Avoid repeated broad inventories and loading unrelated references.
+- Batch independent read-only searches and reads when tools permit. Sequence dependent operations and writes; parallel reads do not authorize parallel writers, extra SAP access or additional agents. Use a result already obtained until the underlying state changes or evidence makes it suspect.
+- Make the smallest complete change that meets acceptance and applicable rules. Preserve existing structure and contracts where suitable; leave unrelated refactoring and cosmetic cleanup outside the diff. Report a separately discovered material issue without silently expanding scope.
+- Choose verification by the affected behavior and risk. For a name/documentation edit, inspect the diff and relevant integrity checks; for business logic, use the meaningful checks in delivery-workflow.md. Do not add tests that merely repeat wording or implementation. After relevant checks pass, repeat or broaden them only for new changes, failures or unresolved concerns.
+
+Report the result, actual verification and material gaps concisely. Speed comes from reducing uncertainty, redundant work and rework; required SAP gates and behavior evidence still apply.
+
 ## Execution and delivery
 
 1. Identify the profile, target and scope; inspect existing patterns and reusable objects.
