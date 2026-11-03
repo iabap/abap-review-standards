@@ -11,7 +11,9 @@ Chinese parallel guide: [Chinese overview](references/zh-CN/overview.md). Keep i
 
 To update an installed copy on another machine or Agent, use the copyable [self-update prompt](references/self-update.md) ([Chinese](references/zh-CN/self-update.md)).
 
-If ARC-1 is configured or the user asks to inventory ARC-1 connections, read the optional [ARC-1 guide](references/arc-1.md) ([Chinese](references/zh-CN/arc-1.md)). Choose tools from the running ARC-1 schema and target-system response, not a static capability table. Resolve the intended connection from the request and the current Agent's effective MCP configuration/local inventory. Do not ask for the client again when the route and configured client are unambiguous; distinguish configured identity from backend-verified facts. Ask only when the target is missing, ambiguous, changed, or conflicting. Before any code change, recheck the selected entry's effective local configuration. Do not infer DEV/QAS/PRD from a server label alone.
+For ARC-1 installation or adding a connection, read [quick setup](references/arc-1-setup.md) ([Chinese](references/zh-CN/arc-1-setup.md)); a Skill-only install requires no connection inventory or SAP checks.
+
+For SAP development through ARC-1 or connection inventory/management (not routine installation), read the optional [ARC-1 guide](references/arc-1.md) ([Chinese](references/zh-CN/arc-1.md)). Choose tools from the running ARC-1 schema and target-system response, not a static capability table. Resolve the intended connection from the request and the current Agent's effective MCP configuration/local inventory. Do not ask for the client again when the route and configured client are unambiguous; distinguish configured identity from backend-verified facts. Ask only when the target is missing, ambiguous, changed, or conflicting. Before any code change, recheck the selected entry's effective local configuration. Do not infer DEV/QAS/PRD from a server label alone.
 
 ## Workflow
 

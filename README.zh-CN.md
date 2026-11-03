@@ -38,9 +38,9 @@
 
 ## 安装与更新
 
-完整的可复制提示词已直接放在[仓库首页的 Install 章节](README.md#installation-prompt-for-any-agent)，进入仓库即可看到。
+首页 [Install 章节](README.md#installation-prompt-for-any-agent) 提供两个精简提示词：先安装 Skill，需要时再配置 ARC-1。默认只检查当前 Agent 的目录，复用已有授权和检出目录，不逐篇审查规范或盘点全部连接。参见[ARC-1 快速安装](skills/abap-review-standards/references/zh-CN/arc-1-setup.md)。
 
-安装提示词只检查当前 Agent 自己的 Skill 目录和 ARC-1 配置。各 Agent 保留独立的 MCP 配置，通过统一命名规则和不含凭据的本机索引汇总连接；以后可直接说“列出 ARC-1 连接”，当前 Agent 会核对自己的实际配置，并标明其他 Agent 条目的上次登记状态。如需新增 ARC-1，详细边界见[中文连接指南](skills/abap-review-standards/references/zh-CN/arc-1.md)。
+各 Agent 保留自己的 MCP 配置，使用统一命名规则；本机清单在新增连接或要求“列出 ARC-1 连接”时按需维护。完整规则见[中文连接指南](skills/abap-review-standards/references/zh-CN/arc-1.md)。
 
 用常规 GitHub 身份验证克隆此私有仓库，将 `skills/abap-review-standards` 复制到所用 Agent 的用户级 Skill 目录。不同 Agent 应使用其自身文档规定的位置；项目规则仍保留在项目中。
 

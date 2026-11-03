@@ -1,6 +1,7 @@
 # ARC-1 连接指南（可选）
 
-只有通过 ARC-1 连接 SAP 时才使用本指南。[能力对照表](arc-1-capabilities.md)（[英文](../arc-1-capabilities.md)）是供人阅读的快照，不是 Agent 的工具选择规则。核心 ABAP 规范同样适用于 ADT、SAP GUI、其他合规连接器或人工核验。命令与工具参数会随版本变化；使用前核对[发行说明](https://docs.arc-1-mcp.com/release-notes/)、[本地安装](https://docs.arc-1-mcp.com/local-development/)、[更新指南](https://docs.arc-1-mcp.com/updating/)和[工具参考](https://docs.arc-1-mcp.com/tools/)。本文件于 2026-10-26 按 ARC-1 1.9.0 文档复核，不代表任何目标 SAP 版本已获验证。
+安装或新增连接先读[快速安装](arc-1-setup.md)，完成后即结束安装；下文用于按需管理和排查。
+只有通过 ARC-1 连接 SAP 时才使用本指南。[能力对照表](arc-1-capabilities.md)（[英文](../arc-1-capabilities.md)）是供人阅读的快照，不是 Agent 的工具选择规则。核心 ABAP 规范同样适用于 ADT、SAP GUI、其他合规连接器或人工核验。命令与工具参数会随版本变化；升级或排查时按需核对[发行说明](https://docs.arc-1-mcp.com/release-notes/)、[本地安装](https://docs.arc-1-mcp.com/local-development/)、[更新指南](https://docs.arc-1-mcp.com/updating/)和[工具参考](https://docs.arc-1-mcp.com/tools/)。本文件于 2026-10-26 按 ARC-1 1.9.0 文档复核，不代表任何目标 SAP 版本已获验证。
 
 ## 下载安装与实际运行版本
 
@@ -14,7 +15,7 @@
 
 ## 各 Agent 独立配置，共用本机清单
 
-各 Agent 分别维护自己的 MCP 条目和安全设置；共用的是命名规则和本机清单，不共用其他 Agent 的配置文件或凭据。安装本 Skill 时，只在**当前 Agent** 文档规定的 MCP 配置范围（用户级、项目级或远程）内盘点其已有的 ARC-1 条目；不要扫描其他 Agent 的 Skill 或 MCP 目录。只读检查每个条目的 Agent、配置范围和本机路径、现有名称/工具命名空间、按上述规则建议的统一别名、环境、SID、客户端、实际启动命令与 ARC-1 版本、凭据**来源类型**、安全开关、目标身份的证据及检查时间。缺少证据时写 `UNKNOWN` 和 `not verified`；名称或 URL 不能独立证明 SID/客户端。在可访问范围内标出同一目标的不同名称、同名指向不同目标、失效或不可访问的条目。不要读取或复制凭据值。
+各 Agent 分别维护自己的 MCP 条目和安全设置；共用的是命名规则和本机清单，不共用其他 Agent 的配置文件或凭据。用户要求盘点连接时，只在**当前 Agent** 文档规定的 MCP 配置范围（用户级、项目级或远程）内盘点其已有的 ARC-1 条目；不要扫描其他 Agent 的 Skill 或 MCP 目录。只读检查每个条目的 Agent、配置范围和本机路径、现有名称/工具命名空间、按上述规则建议的统一别名、环境、SID、客户端、实际启动命令与 ARC-1 版本、凭据**来源类型**、安全开关、目标身份的证据及检查时间。缺少证据时写 `UNKNOWN` 和 `not verified`；名称或 URL 不能独立证明 SID/客户端。在可访问范围内标出同一目标的不同名称、同名指向不同目标、失效或不可访问的条目。不要读取或复制凭据值。
 
 把本机索引放在 `~/.abap-review-standards/arc-1-connections.json`（当前电脑的用户主目录，位于 Skill 检出目录和 Git 之外）。它只是便于查询的索引，不是权威连接配置。限制为当前用户访问；不记录密码、令牌、Cookie、完整连接串，除非用户明确需要在本机查看，否则也不记录内部主机名；绝不发布索引。只记录实际配置的位置，不复制含密钥的配置内容。仅更新当前 Agent 的条目，保留其他 Agent 已登记的条目及其检查时间；原子写入索引，避免并发更新丢失。保留现有名称和安全开关，在索引里映射到统一别名。只有核对该 Agent 对现有名称的引用、备份配置，并让用户选择具体映射后，才重命名或合并条目；不要自动改写其他 Agent 的配置。
 
