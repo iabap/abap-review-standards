@@ -6,6 +6,8 @@ Portable ABAP engineering and code review skill covering version-aware syntax, c
 
 ## Install
 
+Mandatory development language: [Simplified Chinese human-facing text](skills/abap-review-standards/references/language-texts.md) ([中文](skills/abap-review-standards/references/zh-CN/language-texts.md)); preserve technical identifiers, external contracts and required translations.
+
 ### Installation prompt for any Agent
 
 Use the first prompt for the Skill; run the second only when ARC-1 setup is wanted. Inventory, troubleshooting, and scheduled updates are on demand.

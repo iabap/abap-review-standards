@@ -1,5 +1,7 @@
 # ABAP 工程实践
 
+标签、消息、描述、解释性注释和交付产出按必须项[中文开发文本](language-texts.md)处理；保留技术名称和既有必要译文。
+
 按[规则级别](agent-contract.md)、[结果/动作/兼容契约](business-operations.md)、适用的[输入输出约定](input-output.md)和[结构模板](implementation-templates.md)实施，交付关联真实对象/源码及验证证据。
 
 新增字段及可复用业务类型按[DDIC 建模](ddic-modeling.md)处理；对象、字段和参数按[命名规范](naming.md)命名。

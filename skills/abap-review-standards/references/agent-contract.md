@@ -16,6 +16,7 @@ The current user's explicit instructions determine scope and can change prior co
 | --- | --- | --- |
 | CORE-01 | M | Identify object type and read its applicable profile. Give a concise object/responsibility map before implementation; a few lines suffice. |
 | CORE-02 | M | Respect target, authorization, baseline and package/transport gates in system-grounding.md and arc-1.md where applicable. |
+| LANG-01 | M | language-texts.md: Simplified Chinese human-facing texts/comments/descriptions and delivery documents unless explicitly overridden; preserve technical contracts and required translations. |
 | DDIC-01 | M | Elementary business fields follow the element/domain chain in ddic-modeling.md; structural/reference exceptions must be explicit. |
 | RESULT-01 | M | No failure disguised as empty success, stale payload or fabricated completion. Apply business-operations.md and delivery-workflow.md. |
 | REPORT-01 | D | report-alv.md: procedural presentation, reusable typed processing and detail/summary where meaningful. |

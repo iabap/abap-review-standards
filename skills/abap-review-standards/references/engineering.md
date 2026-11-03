@@ -1,5 +1,7 @@
 # ABAP engineering guidance
 
+Apply mandatory [Chinese development text](language-texts.md) to labels, messages, descriptions, explanatory comments and delivery output; preserve technical names and existing required translations.
+
 Apply [rule levels](agent-contract.md), [results/action/compatibility contracts](business-operations.md), relevant [input/output conventions](input-output.md) and the [structural templates](implementation-templates.md). Record actual object/source and verification evidence at delivery.
 
 For new fields and reusable business types, apply [DDIC modeling](ddic-modeling.md); object/field/parameter names follow [naming conventions](naming.md).

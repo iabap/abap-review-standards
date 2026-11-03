@@ -17,6 +17,8 @@ For SAP development through ARC-1 or connection inventory/management (not routin
 
 ## Workflow
 
+Mandatory LANG-01: use Simplified Chinese for new/changed human-facing development texts (UI labels, ALV headings/buttons, messages, DDIC/FM descriptions, explanatory comments and delivery documents) unless the user explicitly requests another language. Follow [language/text rules](references/language-texts.md) ([Chinese](references/zh-CN/language-texts.md)); keep technical identifiers and external contracts intact and preserve required translations.
+
 For requested report service exposure, [report-alv.md](references/report-alv.md) defines ZCL_<REPORT>_SERVICE, public types/memory-ID constants, a thin RFC calling GET_DATA, and a controlled headless report memory bridge when required. Consume memory within the compatible server call chain and return data through RFC parameters; avoid recursive report/service calls.
 
 For new remotely invoked interface FMs, include an RFC name token per [naming](references/naming.md) while preserving existing external contracts. For layout, [formatting](references/formatting.md) requires blank lines between independent SQL/different-table blocks; a query and its immediate result-table SORT may stay together.

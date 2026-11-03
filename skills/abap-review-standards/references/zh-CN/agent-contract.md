@@ -16,6 +16,7 @@
 | --- | --- | --- |
 | CORE-01 | M | 识别开发类型并阅读相应规范；实现前简述对象与职责，小改动几行即可。 |
 | CORE-02 | M | 遵守 system-grounding.md 及适用的 arc-1.md 中目标、授权、基线和包/传输闸门。 |
+| LANG-01 | M | language-texts.md：人读文本/注释/描述及交付文档使用简体中文，除非明确另有要求；保留技术契约及必要译文。 |
 | DDIC-01 | M | 基础业务字段按 ddic-modeling.md 保留元素/域链；结构/引用例外须明确。 |
 | RESULT-01 | M | 不以空结果、上次载荷或虚假完成掩盖失败；按 business-operations.md、delivery-workflow.md 处理。 |
 | REPORT-01 | D | report-alv.md：过程式展示、可复用类型化处理，适用时提供明细/汇总。 |

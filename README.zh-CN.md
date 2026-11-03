@@ -4,6 +4,8 @@
 
 ## 中文对照入口
 
+- [中文开发文本规范（必须）](skills/abap-review-standards/references/zh-CN/language-texts.md)：界面、消息、描述、注释及交付文档默认使用简体中文。
+
 - [Agent 执行协议与规则级别](skills/abap-review-standards/references/zh-CN/agent-contract.md)
 - [对象结构与交付模板](skills/abap-review-standards/references/zh-CN/implementation-templates.md)
 - [返回结果、业务操作与兼容交付](skills/abap-review-standards/references/zh-CN/business-operations.md)
