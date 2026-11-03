@@ -13,6 +13,43 @@
 
 ## 1. 先单独创建函数组
 
+## 已有成功路径：discovery 声明 v2 时的协议适配
+
+已回查历史操作记录：一个 SAP_BASIS 755 后端的默认 FUGR 创建返回同样的 400。读取 discovery 中 href="/sap/bc/adt/functions/groups" 的 collection 后，app:accept 明确为 application/vnd.sap.adt.functions.groups.v2+xml。历史调用使用下述完整 XML 形状，v3 请求仍失败；保持该 XML，按 discovery 改为 v2 后创建成功，后续 FUGR 读回及激活有记录。成功路径调用了 ARC-1 底层客户端的 createObject，并非默认 SAPWrite 已自动适配。
+
+这是特定后端的已发生案例，不代表全部 755 都必须用 v2，也不证明 XML 中每个附加属性都是必要条件。不能将本次新对象已创建与历史成功混为一谈。
+
+处理顺序：
+1. 通过当前允许的只读发现能力取得 collection 的实际 app:accept，保留脱敏证据；读取现有组的元数据作为 XML 结构参照。工具不暴露原始 discovery 时，明确需要获准诊断渠道提供，不能假造工具参数。
+2. 若实际声明 v2，而当前 ARC-1 默认固定 v3，将其归为“需连接器协议适配”，不要让模型继续改中文/英文描述或重复相同最小请求。
+3. 核对以下历史成功 XML 形状，替换组名、中文描述、包名/URI、语言为已确认值。不要复制现有对象的责任人、系统、时间戳、版本等服务端属性。此处为虚构模板，不可原样运行。
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<group:abapFunctionGroup
+  xmlns:group="http://www.sap.com/adt/functions/groups"
+  xmlns:adtcore="http://www.sap.com/adt/core"
+  xmlns:abapsource="http://www.sap.com/adt/abapsource"
+  adtcore:name="ZFG_DEMO"
+  adtcore:type="FUGR/F"
+  adtcore:description="接口服务示例"
+  adtcore:language="ZH"
+  adtcore:masterLanguage="ZH"
+  abapsource:fixPointArithmetic="true"
+  abapsource:activeUnicodeCheck="true">
+  <adtcore:packageRef
+    adtcore:name="ZDEMO"
+    adtcore:type="DEVC/K"
+    adtcore:uri="/sap/bc/adt/packages/zdemo"/>
+</group:abapFunctionGroup>
+```
+
+4. 请求目的地为 /sap/bc/adt/functions/groups，按实际客户端处理已确认传输参数；Content-Type 必须使用目标声明且已核实的契约。v2 不只是一个 SAPWrite 参数：当前工具没有对应参数时，不能把 Content-Type 塞入 source、description 或随意扩展 JSON 参数。
+5. 准备可回退的连接器兼容修正，或经明确授权、复用既有认证和安全检查的底层客户端适配。历史 createObject 内部签名不是稳定公共 API，使用前检查当前实现；不发布可任意 POST 的通用绕过脚本，不绕过目标、包、传输、锁及写入策略。未获相应授权时先交付修正方案和所需操作，不能擅自执行底层写入。
+6. 兼容修正审阅后，只有已授权创建仍有效、对象明确不存在时才进行一次有依据验证；随后读回 FUGR，再继续 FUNC。失败则保留完整请求体/媒体类型/响应（脱敏）并停止。
+
+本节是在“重复同一请求应停止”之后继续推进的具体诊断和兼容修正路径；停止盲目重试不等于放弃任务。新证据支持的协议修正，与重复原请求不同。
+
 仅发送相关最小参数，全部占位符先替换为真实已确认值；以下为文档模板，不可原样运行：
 
 ```json

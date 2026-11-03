@@ -10,6 +10,42 @@ Search exact group/FM names and read existing objects before creation. Empty sea
 
 ## 1. Create the group separately
 
+## Recorded successful path: adapting to discovery-declared v2
+
+Historical execution records show a SAP_BASIS 755 backend rejected default FUGR creation with the same 400. Its /sap/bc/adt/functions/groups discovery collection explicitly advertised app:accept application/vnd.sap.adt.functions.groups.v2+xml. With the full XML shape below, v3 still failed; keeping that XML and using discovery-declared v2 succeeded, followed by recorded group readback and activation. This used ARC-1's lower-level createObject client, not automatic adaptation by default SAPWrite.
+
+This is evidence for that backend, not all 755 releases. It does not establish that every extra XML attribute is required, or that a newly requested object has now been created.
+
+1. Obtain the actual collection app:accept through an allowed read-only discovery facility and preserve sanitized evidence; inspect an existing group's metadata as shape reference. If the tool does not expose discovery, request an authorized diagnostic channel, not invented tool parameters.
+2. If discovery declares v2 and the running connector hardcodes v3, classify the problem as connector contract adaptation. Do not keep changing description language or repeat identical minimal requests.
+3. Compare the recorded XML shape below. Replace group, Chinese description, package name/URI and language with confirmed values. Do not copy server-owned author/system/timestamp/version attributes. This is a fictitious template, not executable as supplied.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<group:abapFunctionGroup
+  xmlns:group="http://www.sap.com/adt/functions/groups"
+  xmlns:adtcore="http://www.sap.com/adt/core"
+  xmlns:abapsource="http://www.sap.com/adt/abapsource"
+  adtcore:name="ZFG_DEMO"
+  adtcore:type="FUGR/F"
+  adtcore:description="接口服务示例"
+  adtcore:language="ZH"
+  adtcore:masterLanguage="ZH"
+  abapsource:fixPointArithmetic="true"
+  abapsource:activeUnicodeCheck="true">
+  <adtcore:packageRef
+    adtcore:name="ZDEMO"
+    adtcore:type="DEVC/K"
+    adtcore:uri="/sap/bc/adt/packages/zdemo"/>
+</group:abapFunctionGroup>
+```
+
+4. Address /sap/bc/adt/functions/groups using the client's confirmed transport handling and the target's verified media contract. A v2 Content-Type is not a SAPWrite parameter unless the actual schema exposes it; do not hide headers in source/description or invent JSON arguments.
+5. Prepare a reversible connector compatibility fix, or an explicitly authorized lower-level adapter retaining existing authentication and safety checks. createObject is an internal, version-dependent signature: inspect the installed implementation. Do not publish an arbitrary-POST bypass script or bypass target/package/transport/lock/write controls. Without authorization for this operation, deliver the proposed fix and needed action before any lower-level write.
+6. After reviewing the compatibility correction, make one evidence-supported validation only if creation remains authorized and object absence is established. Read back FUGR before continuing to FUNC. On failure retain sanitized body/media type/response and stop.
+
+This gives concrete diagnosis/adaptation work after identical retries stop. Stopping blind retries does not mean abandoning delivery; applying an evidence-supported contract correction is distinct from repeating the failed request.
+
 Documentation template only; replace every placeholder with verified values:
 
 ```json
