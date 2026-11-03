@@ -17,7 +17,20 @@ Local classes/interfaces alone do not establish a separately callable contract. 
 
 Plan selection -> typed request -> shared service -> typed result -> detail/summary ALV. A separate adapter calls that same service. Headless calls must not open a screen. Normalize empty ranges, key dates, currencies and organizational scope in the request contract. Decide detail grain, summary keys, drilldown mapping and message severity before coding. Expose both detail and summary by default; if one is inapplicable, document that decision instead of inventing a meaningless total. Reconcile summary to detail per currency/unit; never sum incompatible currencies.
 
-## State and cross-program handoff
+## Report service naming and RFC/memory invocation
+
+For report-specific services, default to ZCL_<REPORT>_SERVICE (for example, fictitious ZCL_ZR_DEMO_LIST_SERVICE), shortened by an agreed unique abbreviation if the target length requires it. Keep public request/detail/summary/result types in this class or an existing global type interface; DDIC-backed elementary fields still follow ddic-modeling.md. Define shared memory names as public constants such as c_memory_result, with a per-call ID variable where correlation is needed. A separately reusable type interface may use ZIF_<REPORT>_TYPES; do not create it merely to move a few declarations.
+
+When report service exposure is requested, provide a thin remotely enabled FM with an RFC name token per naming.md. It maps RFC-compatible parameters, checks authorization, calls the report service's public GET_DATA method (or established equivalent), then maps detail/summary/messages to its return parameters. GET_DATA identifies a data retrieval contract, not permission to execute business actions; use a project-consistent instance/static method and explicit transaction contract. Local class types alone are not a valid external RFC contract: verify actual DDIC signature types and remote compatibility.
+
+Choose and document the implementation path:
+
+- Shared processing: REPORT and RFC both call the service; data is returned through typed parameters. Use this for extracted processing that already meets the requirement.
+- Legacy report bridge, when memory handoff is required: RFC -> service GET_DATA -> same-call-chain SUBMIT <report> AND RETURN in headless data mode -> report EXPORT typed result TO MEMORY ID <per-call ID> -> service IMPORT/check/copy result -> FREE owned memory ID -> return via RFC parameters. REPORT uses the same centrally defined payload names/types and suppresses ALV/dialogs in this mode. Pass the memory ID and selections explicitly; do not rely on an interactive screen or a prior execution. The service must not SUBMIT a report whose headless branch calls GET_DATA again; isolate the actual processing entry to prevent recursion.
+
+Memory is consumed inside the RFC server's compatible ABAP call chain before the response. An external RFC caller cannot import that memory from its own session. Verify actual session behavior; do not assume separate RFC calls, even with the same user, share the payload. Clear stale owned state before execution, check correlation/IMPORT success, and clean up on success and error; preserve unrelated memory. Missing output is a reported failure. Bound output, validate headless behavior and test consecutive/error-then-success calls. This is a design template, not a claim that a target report or SUBMIT path has been verified.
+
+## Memory ownership
 
 Define stable names centrally, for example a public constant c_memory_result or a deliberately parameterized memory-ID variable in the shared class/interface. Callers pass the ID through a variable instead of repeating string literals. Prefer typed request/result parameters for normal service calls. If an existing program needs EXPORT/IMPORT TO MEMORY, define payload names/types, producer, consumer, request correlation, overwrite rules and cleanup ownership. Clear receiving state and check IMPORT success; missing/stale payload is an explicit error, not an empty success. Scope IDs for repeated/nested calls; avoid mutable global class attributes as a hidden multi-request context.
 

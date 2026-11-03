@@ -18,6 +18,8 @@ Use a short controlled functional area token where useful, and a stable English 
 | Ordinary function module | Z_<AREA>_<OBJECT>_<ACTION> | Z_DEMO_REQUEST_VALIDATE |
 | Remote interface FM | Z_RFC_<AREA>_<OBJECT>_<ACTION> | Z_RFC_DEMO_REQUEST_SAVE |
 | Global class | ZCL_<AREA>_<RESPONSIBILITY> | ZCL_DEMO_REQUEST_SERVICE |
+| Report-specific service | ZCL_<REPORT>_SERVICE | ZCL_ZR_DEMO_LIST_SERVICE |
+| Report type interface (if needed) | ZIF_<REPORT>_TYPES | ZIF_ZR_DEMO_LIST_TYPES |
 | Global interface | ZIF_<AREA>_<CONTRACT> | ZIF_DEMO_REQUEST_TYPES |
 | New report | ZR_<AREA>_<PURPOSE> | ZR_DEMO_REQUEST_LIST |
 

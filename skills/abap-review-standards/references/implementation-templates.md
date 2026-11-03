@@ -28,6 +28,8 @@ Before coding fill in: business grain/keys, summary dimensions, parameter meanin
 
 ## Ordinary FM / function-group template
 
+For a requested RFC report service with memory handoff, follow [the report service bridge](report-alv.md): named global service/types/memory IDs -> RFC calls GET_DATA -> controlled headless report execution -> same-call-chain EXPORT/IMPORT -> cleanup -> RFC parameter return. Document the direct-service versus bridge choice and prevent recursive service/report calls. This structural route needs target verification before use.
+
 ```text
 FM signature: verified shared/DDIC request and return types
 Group definitions/include if needed: reusable types/local class definition

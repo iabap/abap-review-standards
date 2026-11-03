@@ -17,6 +17,8 @@ For SAP development through ARC-1 or connection inventory/management (not routin
 
 ## Workflow
 
+For requested report service exposure, [report-alv.md](references/report-alv.md) defines ZCL_<REPORT>_SERVICE, public types/memory-ID constants, a thin RFC calling GET_DATA, and a controlled headless report memory bridge when required. Consume memory within the compatible server call chain and return data through RFC parameters; avoid recursive report/service calls.
+
 For new remotely invoked interface FMs, include an RFC name token per [naming](references/naming.md) while preserving existing external contracts. For layout, [formatting](references/formatting.md) requires blank lines between independent SQL/different-table blocks; a query and its immediate result-table SORT may stay together.
 
 Read the [Agent execution contract](references/agent-contract.md) ([Chinese](references/zh-CN/agent-contract.md)) first: apply mandatory/default/recommended rule levels, give a short object design, resolve concrete conflicts, and report rule-linked evidence. Use [structural templates](references/implementation-templates.md) ([Chinese](references/zh-CN/implementation-templates.md)) rather than copying the isolated calculation fixture as production architecture.

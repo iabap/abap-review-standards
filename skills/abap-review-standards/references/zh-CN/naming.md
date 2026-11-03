@@ -18,6 +18,8 @@
 | 普通函数模块 | Z_<AREA>_<对象>_<动作> | Z_DEMO_REQUEST_VALIDATE |
 | 远程接口 FM | Z_RFC_<AREA>_<对象>_<动作> | Z_RFC_DEMO_REQUEST_SAVE |
 | 全局类 | ZCL_<AREA>_<职责> | ZCL_DEMO_REQUEST_SERVICE |
+| 报表专用服务类 | ZCL_<报表名>_SERVICE | ZCL_ZR_DEMO_LIST_SERVICE |
+| 报表类型接口（按需） | ZIF_<报表名>_TYPES | ZIF_ZR_DEMO_LIST_TYPES |
 | 全局接口 | ZIF_<AREA>_<契约> | ZIF_DEMO_REQUEST_TYPES |
 | 新建报表 | ZR_<AREA>_<用途> | ZR_DEMO_REQUEST_LIST |
 
