@@ -17,6 +17,8 @@ For SAP development through ARC-1 or connection inventory/management (not routin
 
 ## Workflow
 
+For ARC-1 function-group/module creation or failure, follow the [FUGR/FUNC runbook](references/arc-1-function-groups.md) ([Chinese](references/zh-CN/arc-1-function-groups.md)) before writes/retries: minimal group create, readback, then contained FM; diagnose errors by persisted state and stop blind retries. Do not abandon an agreed RFC architecture because of one failed create.
+
 Mandatory REPORT-TITLE-01: REPORT titles/descriptions use Chinese business description followed by the actual program name, for example 采购明细查询（ZR_DEMO_PURCHASE）; see [language texts](references/language-texts.md). Preserve technical identifiers.
 
 Mandatory LANG-01: use Simplified Chinese for new/changed human-facing development texts (UI labels, ALV headings/buttons, messages, DDIC/FM descriptions, explanatory comments and delivery documents) unless the user explicitly requests another language. Follow [language/text rules](references/language-texts.md) ([Chinese](references/zh-CN/language-texts.md)); keep technical identifiers and external contracts intact and preserve required translations.

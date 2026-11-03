@@ -1,5 +1,7 @@
 # Reviewed upstream sources
 
+Function-group runbook checked 2026-11-03 against [ARC-1 tools](https://docs.arc-1-mcp.com/tools/): FUGR container creation before FUNC, package inheritance and create-time processingType. Minimal-request/readback/retry gates are local execution guidance; no target SAP create was performed for this review.
+
 DDIC modeling sources reviewed 2026-10-29: [domains](https://help.sap.com/saphelp_snc70/helpdata/en/cf/21ede5446011d189700000e8322d00/content.htm), [currency/quantity references](https://help.sap.com/saphelp_snc70/helpdata/en/cf/21ea5d446011d189700000e8322d00/content.htm), and [existing-field changes](https://help.sap.com/docs/PRODUCT_ID/6f3c662f6c4b1014b3c1f279a90f707f/cf21ec0a446011d189700000e8322d00.html). The mandatory elementary-field element/domain chain and naming fallbacks are adopted project conventions; these sources describe mechanisms, not universal syntax requirements. Check target release and actual definitions.
 
 Core sources checked 2026-10-13; formatting sources reviewed 2026-10-26. Recheck weekly and record substantive changes in commits.

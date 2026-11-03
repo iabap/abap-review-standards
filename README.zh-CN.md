@@ -4,6 +4,8 @@
 
 ## 中文对照入口
 
+- [ARC-1 函数组创建逐步操作与失败排查](skills/abap-review-standards/references/zh-CN/arc-1-function-groups.md)
+
 - [中文开发文本规范（必须）](skills/abap-review-standards/references/zh-CN/language-texts.md)：界面、消息、描述、注释及交付文档默认使用简体中文。
 
 - [Agent 执行协议与规则级别](skills/abap-review-standards/references/zh-CN/agent-contract.md)
