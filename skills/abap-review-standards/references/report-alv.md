@@ -4,6 +4,8 @@ Use for classic on-premise SAP GUI reports when the project supports this style.
 
 ## Architecture that permits an independent interface
 
+Maintain REPORT title/description as Chinese business description + actual program name per REPORT-TITLE-01 in [language texts](language-texts.md), including report-owned ALV titles; verify stored texts and visible output.
+
 Use the [report structural template](implementation-templates.md) and [result/action contract](business-operations.md). Selection screens, variants and execution modes follow [input/output conventions](input-output.md).
 
 | Layer | Responsibility |

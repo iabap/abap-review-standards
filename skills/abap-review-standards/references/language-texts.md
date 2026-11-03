@@ -13,6 +13,8 @@ Technical identifiers remain consistent with naming.md: object/field/method/vari
 
 ## Implementation
 
+Mandatory REPORT-TITLE-01: the maintained REPORT title/description uses Chinese business description followed by the actual program name, preferably ChineseDescription (PROGRAM_NAME). Example: 采购明细查询（ZR_DEMO_PURCHASE）. Preserve the exact technical name in the suffix. Apply the same composition to report-owned visible ALV/window titles where maintained by the implementation; mode qualifiers may distinguish detail/summary. Check the actual metadata/text entry and visible title, not merely a source comment. Fit the target length by shortening the Chinese description first; report an unresolved limit rather than silently dropping the program identity. This does not change the ABAP REPORT statement's identifier or global SAP GUI titles outside the report's control.
+
 Write Chinese labels/messages when creating the object; do not leave English placeholders for the user to replace. Use the project's text elements, message classes, DDIC labels or translation resources; the source-label approach in engineering.md remains conditional on target support and language requirements. Do not replace a whole text pool and lose unrelated entries/translations.
 
 Check original/logon language and the relevant language-specific text entry on the target instead of assuming an English session will save a Chinese translation correctly. If tools cannot maintain the needed text part/language, report the exact missing entries and check instead of claiming Chinese support is complete. A real multilingual requirement should retain Chinese and explicitly maintain the requested additional languages.

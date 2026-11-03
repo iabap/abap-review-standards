@@ -31,6 +31,8 @@ New FMs intended as remotely invoked interfaces include an explicit RFC token. P
 
 ## Fields and type names
 
+REPORT technical names follow the project pattern above; the maintained title/description must be Chinese business description + actual program name, for example 采购明细查询（ZR_DEMO_PURCHASE）. Follow REPORT-TITLE-01 in [language texts](language-texts.md) for metadata, visible titles and length checks.
+
 Use stable uppercase English business names for DDIC fields, consistently abbreviated, such as REQUEST_ID, ITEM_NO, STATUS, AMOUNT, CURRENCY, QUANTITY, UNIT, CREATED_AT. Reuse the project's verified standard semantic field names when applicable; avoid generic FIELD1, VALUE1 or TEXT for unrelated meanings. Do not add variable prefixes such as LV_/LS_/LT_ to Dictionary field names.
 
 The same concept should keep the same field name and compatible semantic type across table, structure, report and interface; map external API names explicitly when the contract differs. Separate IDs from display texts, document dates from timestamps, and amounts from quantities. Keep AMOUNT/CURRENCY and QUANTITY/UNIT pairings unambiguous; specify meaningful names when several pairs coexist. Selection flags and display statuses belong in presentation structures when not persisted business facts.

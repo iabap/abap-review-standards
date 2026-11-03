@@ -4,6 +4,8 @@
 
 ## 为报表接口化划分职责
 
+按[中文文本](language-texts.md)的 REPORT-TITLE-01，REPORT 标题/描述使用“中文业务描述＋实际程序名”，程序维护的 ALV 标题同样处理，并检查保存文本与实际显示。
+
 采用[报表结构模板](implementation-templates.md)及[结果/动作契约](business-operations.md)，选择屏幕、变式和执行模式按[输入输出约定](input-output.md)处理。
 
 | 层次 | 职责 |
