@@ -22,6 +22,7 @@
 | RESULT-01 | M | 不以空结果、上次载荷或虚假完成掩盖失败；按 business-operations.md、delivery-workflow.md 处理。 |
 | REPORT-01 | D | report-alv.md：过程式展示、可复用类型化处理，适用时提供明细/汇总。 |
 | ALV-01 | M | 经典 GUI 报表优先采用 FUNCTION ALV；只有用户明确指定或目标系统上的 FUNCTION ALV 确实无法实现所需功能时才采用 OO ALV。按 report-alv.md 记录例外依据，明确操作及选择范围。 |
+| ALV-TEXT-01 | M | 每条字段目录按 report-alv.md 明确赋值 FIELDNAME、列标题和长／中／短标签；人读文本用中文，并检查合并后的最终目录。 |
 | ALV-DRILL-01 | M | ALV 有汇总展示就必须逐行穿透到组成明细，无论需求是否提出；按 report-alv.md 实现并勾稽验证。 |
 | FM-01 | D | function-modules.md：小型 FM 保持直接，按复用范围与复杂度选本地/全局类。 |
 | NAME-01 | D | 保留项目名称/契约，没有约定时再用 naming.md。 |

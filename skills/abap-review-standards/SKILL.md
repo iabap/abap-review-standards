@@ -19,6 +19,8 @@ For SAP development through ARC-1 or connection inventory/management (not routin
 
 Mandatory ALV-01: for classic SAP GUI reports, use FUNCTION ALV first. Use OO ALV only when the user explicitly specifies it or FUNCTION ALV cannot implement a concrete required capability on the target; record the instruction or capability evidence in [report/ALV rules](references/report-alv.md).
 
+Mandatory ALV-TEXT-01: explicitly populate each ALV field catalog's FIELDNAME, column heading and long/medium/short labels per [report/ALV rules](references/report-alv.md); use the correct SLIS/LVC components and Chinese business texts.
+
 Mandatory ALV-DRILL-01: any ALV summary display must support drilldown from the selected summary row to its contributing detail, even if the requirements omit it. Follow [report/ALV rules](references/report-alv.md); an all-detail view switch alone is insufficient.
 
 For ARC-1 function-group/module creation or failure, follow the [FUGR/FUNC runbook](references/arc-1-function-groups.md) ([Chinese](references/zh-CN/arc-1-function-groups.md)) before writes/retries: minimal group create, readback, then contained FM; diagnose errors by persisted state and stop blind retries. Do not abandon an agreed RFC architecture because of one failed create.

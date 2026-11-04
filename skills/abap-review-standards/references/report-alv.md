@@ -38,6 +38,19 @@ Define stable names centrally, for example a public constant c_memory_result or 
 
 ABAP memory is only a compatible local call-chain handoff, not an RFC/HTTP/cross-user durable interface. Verify session behavior for the actual caller. Free only the owned memory ID at the agreed completion point, preserving unrelated data. Do not introduce a SUBMIT/memory bridge if direct typed service reuse already satisfies the requirement.
 
+### Mandatory ALV-TEXT-01: complete field-catalog texts
+
+For every field-catalog entry, explicitly populate the technical FIELDNAME, a meaningful column heading, and all long/medium/short labels. FIELDNAME remains the actual output-component identifier; human-facing texts follow LANG-01. A single populated label or reliance on implicit DDIC fallback is insufficient. Apply the rule to detail, summary and drilldown catalogs, including initially hidden columns.
+
+| Catalog family | Heading | Long / medium / short labels |
+| --- | --- | --- |
+| SLIS (classic FUNCTION ALV) | REPTEXT_DDIC | SELTEXT_L / SELTEXT_M / SELTEXT_S |
+| LVC (FUNCTION ALV LVC or OO grid) | COLTEXT and REPTEXT | SCRTEXT_L / SCRTEXT_M / SCRTEXT_S |
+
+Verify the actual catalog type/components and lengths in the target before implementation; do not mix SLIS and LVC field names. A shared catalog builder may assign these texts centrally. If the same Chinese business label fits all lengths, reuse it; otherwise supply deliberate readable abbreviations for shorter labels instead of silent truncation. Preserve DDIC type/currency/unit references. After catalog generation/merge, apply and check the final text assignments so later processing cannot restore unwanted English or technical headings. For LVC fields without a DDIC reference, also populate SELTEXT and TOOLTIP for layout selection and hover text.
+
+Acceptance: inspect every final catalog entry for complete texts and exercise narrow/wide columns, layout field selection and detail/summary/drilldown views when authorized. Do not claim UI verification from source inspection alone. [SAP field-catalog text behavior](https://help.sap.com/saphelp_em92/helpdata/en/4e/baa201251e56a4e10000000a421937/content.htm) documents LVC text handling; requiring all labels is this Skill's development convention.
+
 ## FUNCTION ALV display and actions
 
 Keep summary and detail field catalogs, layout variants and selection state distinct. Provide deliberate summary/detail switching and refresh. Mandatory ALV-DRILL-01: whenever ALV displays aggregated results, implement drilldown from each summary business row to its contributing detail, even if the requirements omit it. A view switch showing all details alone does not satisfy row-specific drilldown. Bind currency/unit references, labels, keys and totals correctly. Maintain PF-STATUS and callback routing with the report; callbacks dispatch to business services, not long business algorithms. Verify the target's function parameters, callback forms and GUI status exist before claiming a runnable ALV.
