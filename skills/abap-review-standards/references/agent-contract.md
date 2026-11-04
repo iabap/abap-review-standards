@@ -21,7 +21,7 @@ The current user's explicit instructions determine scope and can change prior co
 | DDIC-01 | M | Elementary business fields follow the element/domain chain in ddic-modeling.md; structural/reference exceptions must be explicit. |
 | RESULT-01 | M | No failure disguised as empty success, stale payload or fabricated completion. Apply business-operations.md and delivery-workflow.md. |
 | REPORT-01 | D | report-alv.md: procedural presentation, reusable typed processing and detail/summary where meaningful. |
-| ALV-01 | D | Function-module ALV and explicit action/selection scope for applicable classic GUI reports. |
+| ALV-01 | M | For classic GUI reports, use FUNCTION ALV first; OO ALV only when explicitly specified by the user or FUNCTION ALV cannot implement a concrete required capability on the target. Record the exception evidence per report-alv.md; keep action/selection scopes explicit. |
 | ALV-DRILL-01 | M | Any ALV summary display requires row-specific drilldown to its contributing details, even if omitted from requirements; follow report-alv.md and verify reconciliation. |
 | FM-01 | D | function-modules.md: keep small FMs direct; select local/global classes by reuse and complexity. |
 | NAME-01 | D | Preserve project names/contracts; use naming.md only as fallback. |

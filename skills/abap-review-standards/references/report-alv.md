@@ -1,6 +1,6 @@
 # Classic report and ALV development profile
 
-Use for classic on-premise SAP GUI reports when the project supports this style. Default to procedural report events/FORMs for orchestration and display, with reusable processing and public types in global classes/interfaces. Prefer function-module ALV, such as REUSE_ALV_GRID_DISPLAY or its LVC variant after verifying the target signature. Do not substitute SALV or a fully object-oriented UI by habit. Existing framework/project requirements may justify another design; classic APIs are not assumed available or released in ABAP Cloud.
+Use for classic on-premise SAP GUI reports when the project supports this style. Default to procedural report events/FORMs for orchestration and display, with reusable processing and public types in global classes/interfaces. Mandatory ALV-01: use FUNCTION ALV first, such as REUSE_ALV_GRID_DISPLAY or its LVC variant after verifying the target signature. Use OO ALV only when the user explicitly specifies it or a concrete required capability cannot be implemented with FUNCTION ALV on the target system. Before choosing OO ALV, record the explicit instruction or the unmet capability and supporting evidence; model preference, convenience or an existing OO example is insufficient. Do not silently substitute SALV. This rule applies to classic SAP GUI reports; classic APIs are not assumed available or released in ABAP Cloud. If an existing framework conflicts, report the conflict before changing the UI architecture.
 
 ## Architecture that permits an independent interface
 

@@ -16,7 +16,7 @@
 
 普通 FM/函数组阅读[FM 开发约定](function-modules.md)，报文适配阅读[接口与 JSON](interface-json.md)；小型 FM 可以直接做业务赋值，按实际复用范围选择本地/全局类。批量或有副作用任务按需采用[批处理/重试/状态建议](batch-state.md)。
 
-先按[开发类型](development-profiles.md)选择约定；经典报表阅读[报表与 ALV 规范](report-alv.md)，采用可复用处理与过程式展示编排，明确明细/汇总、接口化和按钮行为。
+先按[开发类型](development-profiles.md)选择约定；经典报表阅读[报表与 ALV 规范](report-alv.md)，采用可复用处理与过程式展示编排，明确明细/汇总、接口化和按钮行为。必须项 ALV-01：优先 FUNCTION ALV；仅用户明确指定或 FUNCTION ALV 确实无法实现所需功能时采用 OO ALV，并记录依据。
 
 实现和实质重构先阅读[从需求到可交付程序](delivery-workflow.md)，明确验收、核实依赖、实现、核对真实结果、修正失败并记录交付证据。需要可运行的教学夹具时阅读[完整示例](delivery-example.md)；不能仅凭清单勾选就宣称完成。
 
