@@ -15,6 +15,7 @@ The current user's explicit instructions determine scope and can change prior co
 | ID | Level | Application and evidence |
 | --- | --- | --- |
 | CORE-01 | M | Identify object type and read its applicable profile. Give a concise object/responsibility map before implementation; a few lines suffice. |
+| GUI-TEST-01 | M | No Computer Use or equivalent agent-driven SAP GUI test/screen automation. Users confirm screens; provide a Chinese checklist and mark UI outcomes pending until confirmed. Continue only permitted non-GUI checks. |
 | CORE-02 | M | Respect target, authorization, baseline and package/transport gates in system-grounding.md and arc-1.md where applicable. |
 | LANG-01 | M | language-texts.md: Simplified Chinese human-facing texts/comments/descriptions and delivery documents unless explicitly overridden; preserve technical contracts and required translations. |
 | REPORT-TITLE-01 | M | REPORT title/description: Chinese business description followed by actual program name; apply to report-owned visible titles and check length/display. |

@@ -49,7 +49,7 @@ For every field-catalog entry, explicitly populate the technical FIELDNAME, a me
 
 Verify the actual catalog type/components and lengths in the target before implementation; do not mix SLIS and LVC field names. A shared catalog builder may assign these texts centrally. If the same Chinese business label fits all lengths, reuse it; otherwise supply deliberate readable abbreviations for shorter labels instead of silent truncation. Preserve DDIC type/currency/unit references. After catalog generation/merge, apply and check the final text assignments so later processing cannot restore unwanted English or technical headings. For LVC fields without a DDIC reference, also populate SELTEXT and TOOLTIP for layout selection and hover text.
 
-Acceptance: inspect every final catalog entry for complete texts and exercise narrow/wide columns, layout field selection and detail/summary/drilldown views when authorized. Do not claim UI verification from source inspection alone. [SAP field-catalog text behavior](https://help.sap.com/saphelp_em92/helpdata/en/4e/baa201251e56a4e10000000a421937/content.htm) documents LVC text handling; requiring all labels is this Skill's development convention.
+Acceptance: inspect every final catalog entry for complete texts and give the user a manual checklist for narrow/wide columns, layout field selection and detail/summary/drilldown views. Record actual screen results only after user confirmation. Do not claim UI verification from source inspection alone. [SAP field-catalog text behavior](https://help.sap.com/saphelp_em92/helpdata/en/4e/baa201251e56a4e10000000a421937/content.htm) documents LVC text handling; requiring all labels is this Skill's development convention.
 
 ## FUNCTION ALV display and actions
 
@@ -72,14 +72,17 @@ Preserve selected keys after harmless display refresh when valid; clear or recon
 
 ## Acceptance for this development type
 
-- For every summary grouping/mode, exercise row-specific drilldown even when absent from the requirements: reconcile contributing detail to the selected summary, test sorting/filtering, equal labels with different keys, currency/unit separation, subtotal/total behavior, no-match/change handling and return-to-summary state. Source review alone does not prove interactive drilldown.
+Mandatory GUI-TEST-01: do not use Computer Use or equivalent agent-driven GUI automation to operate SAP GUI for testing or screen acceptance. SAP GUI screens are confirmed by the user. Provide a concise Chinese manual checklist and record screen outcomes as pending user confirmation until feedback is received. Continue permitted source/metadata and non-GUI checks; neither those checks nor a request to test/finish implies permission to automate SAP GUI. This applies across SAP development types, not only ALV.
+
+
+- Ask the user to manually exercise row-specific drilldown for every summary grouping/mode even when absent from the requirements: reconcile contributing detail to the selected summary, test sorting/filtering, equal labels with different keys, currency/unit separation, subtotal/total behavior, no-match/change handling and return-to-summary state. Source review alone does not prove interactive drilldown.
 
 - The same request produces matching service and report detail/summary; an interface can reuse the service without a GUI.
 - Sorting/filtering followed by visible selection acts on the expected business keys. Hidden, subtotal, ineligible and duplicate rows are covered.
 - Pending checkbox edits are honored; select/deselect, detail/summary switching, drilldown and refresh behave as labeled.
 - Business actions recheck authority/state and report individual outcomes, including partial failures and repeat clicks.
 - Memory handoff, if used, covers absent/stale payload, consecutive calls, ID ownership and cleanup.
-- Validate actual ALV interaction when authorized. Static source inspection does not prove toolbar/filter behavior.
+- The user validates actual ALV interaction; do not operate SAP GUI through Computer Use. Record unconfirmed toolbar/filter behavior as pending user confirmation; static source inspection is not UI evidence.
 
 The [synthetic calculation example](delivery-example.md) only illustrates result checking; it is not the architecture template for this profile.
 

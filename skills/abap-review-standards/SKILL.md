@@ -55,6 +55,9 @@ For implementation or substantive refactoring, follow [requirement-to-delivery w
 
 ## Verification boundary
 
+Mandatory GUI-TEST-01: do not use Computer Use or equivalent agent-driven GUI automation to operate SAP GUI for testing or screen acceptance. SAP GUI screens are confirmed by the user. Provide a concise Chinese manual checklist and record screen outcomes as pending user confirmation until feedback is received. Continue permitted source/metadata and non-GUI checks; neither those checks nor a request to test/finish implies permission to automate SAP GUI. This applies across SAP development types, not only ALV.
+
+
 - Read-only review never authorizes SAP writes, activation, transport changes, free SQL, or business-data preview.
 - A local parser, linter, or pattern scan is advisory. It cannot establish target-system activation, runtime behavior, or authorization correctness.
 - Never invent successful syntax, ATC, unit, integration, or performance results. State precisely what ran and on which system.
