@@ -27,6 +27,7 @@ The current user's explicit instructions determine scope and can change prior co
 | ALV-DRILL-01 | M | Any ALV summary display requires row-specific drilldown to its contributing details, even if omitted from requirements; follow report-alv.md and verify reconciliation. |
 | FM-01 | D | function-modules.md: keep small FMs direct; select local/global classes by reuse and complexity. |
 | NAME-01 | D | Preserve project names/contracts; use naming.md only as fallback. |
+| EXT-ID-01 | M | External interfaces normalize applicable SAP identifiers on input and remove padding on output per interface-json.md. Preserve meaningful zeros and existing public contracts. |
 | RFC-01 | D | New remotely called interface FMs carry an RFC token under naming.md; existing external names require a migration decision. |
 | FORMAT-01 | D | formatting.md: separate SQL/table-processing groups with a blank line; a query and preparation of the same result table may remain together. |
 | CONTRACT-01 | D | Define result/message/count semantics and request modes, scaled to the task. |
