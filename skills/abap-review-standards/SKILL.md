@@ -21,6 +21,8 @@ Mandatory ALV-01: for classic SAP GUI reports, use FUNCTION ALV first. Use OO AL
 
 Mandatory ALV-TEXT-01: explicitly populate each ALV field catalog's FIELDNAME, column heading and long/medium/short labels per [report/ALV rules](references/report-alv.md); use the correct SLIS/LVC components and Chinese business texts.
 
+Mandatory ALV-FX-01: when a report converts currencies, display the converted amount, applied exchange rate period or date, and actual rate together in the default ALV layout. Follow [report/ALV rules](references/report-alv.md) for mixed-rate summaries.
+
 Mandatory ALV-DRILL-01: any ALV summary display must support drilldown from the selected summary row to its contributing detail, even if the requirements omit it. Follow [report/ALV rules](references/report-alv.md); an all-detail view switch alone is insufficient.
 
 For ARC-1 function-group/module creation or failure, follow the [FUGR/FUNC runbook](references/arc-1-function-groups.md) ([Chinese](references/zh-CN/arc-1-function-groups.md)) before writes/retries: minimal group create, readback, then contained FM; diagnose errors by persisted state and stop blind retries. Do not abandon an agreed RFC architecture because of one failed create.

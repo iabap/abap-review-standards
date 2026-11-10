@@ -51,6 +51,14 @@ Verify the actual catalog type/components and lengths in the target before imple
 
 Acceptance: inspect every final catalog entry for complete texts and give the user a manual checklist for narrow/wide columns, layout field selection and detail/summary/drilldown views. Record actual screen results only after user confirmation. Do not claim UI verification from source inspection alone. [SAP field-catalog text behavior](https://help.sap.com/saphelp_em92/helpdata/en/4e/baa201251e56a4e10000000a421937/content.htm) documents LVC text handling; requiring all labels is this Skill's development convention.
 
+### Mandatory ALV-FX-01 — Show the exchange rate used
+
+Whenever the report converts an amount to another currency, show the converted amount, the exchange rate period and the actual rate used together in the default ALV layout. For example, place “人民币金额”, “汇率期间” and “汇率” next to one another. Show the source and target currencies or make them clear from the column context. The rate period comes from the applied conversion basis. If rates are determined by date, show the actual exchange rate date and label it accordingly. Do not substitute the report run date or a selection period for the period actually used.
+
+Carry the applied period or date and rate from the conversion result into the output row. Bind the converted amount to its target currency, and display the rate with enough precision and a clear direction. Where rates or periods differ within an aggregate, mark it “多汇率” or “多期间” and expose each applied rate and period in contributing detail. Never sum or average rates to fill the summary rate column. If conversion fails or the rate is missing, show the failure explicitly. A stored amount displayed without a report-side conversion must not be assigned an inferred rate.
+
+Verify that the displayed basis matches the calculation for different periods and rates, and include the default layout and mixed-rate drilldown in the user's manual screen checklist.
+
 ## FUNCTION ALV display and actions
 
 Keep summary and detail field catalogs, layout variants and selection state distinct. Provide deliberate summary/detail switching and refresh. Mandatory ALV-DRILL-01: whenever ALV displays aggregated results, implement drilldown from each summary business row to its contributing detail, even if the requirements omit it. A view switch showing all details alone does not satisfy row-specific drilldown. Bind currency/unit references, labels, keys and totals correctly. Maintain PF-STATUS and callback routing with the report; callbacks dispatch to business services, not long business algorithms. Verify the target's function parameters, callback forms and GUI status exist before claiming a runnable ALV.

@@ -24,6 +24,7 @@ The current user's explicit instructions determine scope and can change prior co
 | REPORT-01 | D | report-alv.md: procedural presentation, reusable typed processing and detail/summary where meaningful. |
 | ALV-01 | M | For classic GUI reports, use FUNCTION ALV first; OO ALV only when explicitly specified by the user or FUNCTION ALV cannot implement a concrete required capability on the target. Record the exception evidence per report-alv.md; keep action/selection scopes explicit. |
 | ALV-TEXT-01 | M | Every field catalog explicitly sets FIELDNAME, heading and long/medium/short labels per report-alv.md; use Chinese human-facing texts and check final merged catalogs. |
+| ALV-FX-01 | M | For report-side currency conversions, show the converted amount, actual rate period/date and rate together in ALV per report-alv.md. Mixed-rate or mixed-period summaries expose the applied basis in detail. |
 | ALV-DRILL-01 | M | Any ALV summary display requires row-specific drilldown to its contributing details, even if omitted from requirements; follow report-alv.md and verify reconciliation. |
 | FM-01 | D | function-modules.md: keep small FMs direct; select local/global classes by reuse and complexity. |
 | NAME-01 | D | Preserve project names/contracts; use naming.md only as fallback. |
