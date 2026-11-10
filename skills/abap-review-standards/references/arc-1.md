@@ -54,6 +54,12 @@ Schedule a weekly check **outside MCP startup**, for example in Windows Task Sch
 
 For global npm, the update command after review is `npm install -g arc-1@<new-reviewed-version>`; verify with `arc1 --version`. For `npx`, change each pinned version in the MCP client config. For a release executable, download and verify `SHA256SUMS.txt`, stop users of the old executable, replace the stable path, and retain the old binary for rollback. Docker uses a pinned image tag. Do not let a background update silently change the SAP destination or enable write/SQL gates. A separate weekly standards-maintenance task may review this guide against ARC-1 releases; it does not replace the local ARC-1 software updater.
 
+### ARC-1 1.10.x checks
+
+- When upgrading to 1.10.0 or later from an older version, refresh the MCP tool list. For HTTP deployments, check that the client or proxy sends uncompressed JSON for MCP POSTs. Compressed requests can return HTTP 415. See the [1.10.0 release notes](https://github.com/arc-mcp/arc-1/releases/tag/v1.10.0).
+- Starting with 1.10.0, use `SAPRead(type="CLAS", name=..., method=..., methodView="signature")` when the running schema exposes it. This reads the class's own declaration. For inherited or interface methods, read the declaring superclass or interface. A bounded extension result cannot prove that no enhancements exist. For source alone, use `extensions="none"` when supported.
+- Starting with 1.10.1, `INCL` and `FUGR/I` searches can find function group includes missed by SAP type filtering. Narrow the query if ARC-1 reports the candidate cap. If the backend lacks the text pool API, ARC-1 cannot check inactive text drafts before legacy program or function group deletion. Ask the user to verify them in SAP GUI before proceeding. See the [1.10.1 release notes](https://github.com/arc-mcp/arc-1/releases/tag/v1.10.1).
+
 ## Function groups: version and backend diagnostics
 
 For creation or any failed attempt, first follow the [step-by-step function-group runbook](arc-1-function-groups.md) ([Chinese](zh-CN/arc-1-function-groups.md)). It defines minimal payloads, persistence readback, FM/RFC properties, error branches and a single evidence-supported retry limit. The summary below is not a substitute for that procedure.
