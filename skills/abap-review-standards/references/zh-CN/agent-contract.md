@@ -29,6 +29,7 @@
 | FM-01 | D | function-modules.md：小型 FM 保持直接，按复用范围与复杂度选本地/全局类。 |
 | NAME-01 | D | 保留项目名称/契约，没有约定时再用 naming.md。 |
 | EXT-ID-01 | M | 外部接口按 interface-json.md 对适用的 SAP 标识入参补零、出参去零。保留有业务含义的前导零和既有公开契约。 |
+| RFC-DATA-01 | D | 大批量 RFC 明细优先用 TABLES 参数和 DDIC 行结构返回，按 interface-json.md 核对调用端兼容性及性能。 |
 | RFC-01 | D | 新增远程接口 FM 按 naming.md 带 RFC 标识。源对象名已有 Z/Y 前缀时省去重复的 Z_/Y_。已有外部名称需明确迁移决定。 |
 | FORMAT-01 | D | formatting.md：SQL/不同内表处理分组空行分隔；查询及同一结果内表的准备操作可放一起。 |
 | CONTRACT-01 | D | 按任务大小明确结果、消息、计数及请求模式语义。 |

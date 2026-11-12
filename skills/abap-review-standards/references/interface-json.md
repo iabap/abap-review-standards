@@ -18,6 +18,12 @@ Document the conversion per field. Use the target's verified DDIC conversion rul
 
 Verify both directions with short and already padded inputs, nested items, alphanumeric identifiers, empty and all-zero values, overlength input and values whose leading zeros must be preserved.
 
+## RFC-DATA-01 — Large RFC result sets
+
+For new RFCs that return large tabular results, prefer an FM `TABLES` parameter with a structured DDIC row type supported by the target SAP release and calling connector. Keep small scalar outputs such as status, counts and page tokens in the FM's `EXPORTING` parameters. Keep published parameter categories compatible until a migration or new version is agreed.
+
+Estimate result rows and row width. Define filters, limits or stable pagination as needed, and avoid returning duplicate copies of the detail. Compare end-to-end time, transferred bytes where measurable and peak memory with representative data through the actual RFC client. `TABLES` is the default design choice. Its performance depends on the runtime, connector and payload. Record the reason if client compatibility, interface shape or measurements favor an alternative. [SAP parameter handling in remote calls](https://help.sap.com/saphelp_em92/helpdata/en/48/92082afeb35ed2e10000000a42189d/content.htm)
+
 ## Failure and compatibility
 
 Validate before sending. Serialization failure must clear invalid output, return an actionable error and prevent the business send. Distinguish a successful technical call from business acceptance. Preserve upstream causes without leaking credentials or unrestricted payloads. Keep transaction ownership and retry/duplicate policy explicit; see the recommended [batch/state profile](batch-state.md).
