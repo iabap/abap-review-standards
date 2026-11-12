@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<group:abapFunctionGroup xmlns:group="http://www.sap.com/adt/functions/groups"
+ xmlns:adtcore="http://www.sap.com/adt/core"
+ xmlns:abapsource="http://www.sap.com/adt/abapsource"
+ adtcore:name="ZFG_DEMO_EXPENSE" adtcore:type="FUGR/F"
+ adtcore:description="费用查询教学示例" adtcore:language="ZH"
+ adtcore:masterLanguage="ZH" abapsource:fixPointArithmetic="true"
+ abapsource:activeUnicodeCheck="true">
+  <adtcore:packageRef adtcore:name="ZDEMO" adtcore:type="DEVC/K"
+   adtcore:uri="/sap/bc/adt/packages/zdemo"/>
+</group:abapFunctionGroup>

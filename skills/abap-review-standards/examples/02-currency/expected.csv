@@ -1,0 +1,5 @@
+document,document_currency,document_amount,local_currency,local_amount,group_currency,group_amount,fx_currency,fx_amount,rate_period,rate
+101,USD,100.00,CNY,710.00,EUR,91.00,CNY,720.00,202601,7.20
+102,USD,50.00,CNY,355.00,EUR,45.50,CNY,360.00,202601,7.20
+103,USD,-20.00,CNY,-140.00,EUR,-18.00,CNY,-140.00,202602,7.00
+TOTAL,USD,130.00,CNY,925.00,EUR,118.50,CNY,940.00,,

@@ -1,0 +1,10 @@
+{
+  "action": "create",
+  "type": "FUNC",
+  "name": "ZR_DEMO_EXPENSE_RFC_READ",
+  "group": "ZFG_DEMO_EXPENSE",
+  "description": "读取费用明细教学示例",
+  "package": "ZDEMO",
+  "transport": "<approved-workbench-request>",
+  "processingType": "rfc"
+}

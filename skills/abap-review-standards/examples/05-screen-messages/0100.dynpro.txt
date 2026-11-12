@@ -1,0 +1,9 @@
+PROCESS BEFORE OUTPUT.
+  MODULE status_0100.
+PROCESS AFTER INPUT.
+  MODULE leave_0100 AT EXIT-COMMAND.
+  CHAIN.
+    FIELD: gv_scene, gv_note.
+    MODULE validate_scene.
+  ENDCHAIN.
+  MODULE user_command_0100.

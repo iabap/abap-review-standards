@@ -2,6 +2,8 @@
 
 These are structural templates, not compilable ABAP or target-verified objects. Substitute the existing project names/types; verify APIs and public signatures before generating source. Templates do not require creating every artifact.
 
+Pick the closest [development case](../examples/README.md). Use its object list, expected results and repair steps when adapting the code to the target.
+
 ## Classic report template
 
 ```text

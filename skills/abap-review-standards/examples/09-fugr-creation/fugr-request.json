@@ -1,0 +1,8 @@
+{
+  "action": "create",
+  "type": "FUGR",
+  "name": "ZFG_DEMO_EXPENSE",
+  "description": "费用查询教学示例",
+  "package": "ZDEMO",
+  "transport": "<approved-workbench-request>"
+}
