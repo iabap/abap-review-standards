@@ -37,13 +37,14 @@ CLASS zcl_demo_expense_service IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD get_data.
+    DATA lt_totals TYPE SORTED TABLE OF zdem_exp_sum
+      WITH UNIQUE KEY company doc_cur local_cur group_cur fx_cur.
+
     IF is_request-company IS INITIAL.
       rs_result-error = '请输入公司代码'.
       RETURN.
     ENDIF.
 
-    DATA lt_totals TYPE SORTED TABLE OF zdem_exp_sum
-      WITH UNIQUE KEY company doc_cur local_cur group_cur fx_cur.
     DATA(lt_source) = fixtures( ).
     LOOP AT lt_source INTO DATA(ls_detail) WHERE company IN is_request-company.
       IF ls_detail-fx_rate <= 0 OR ls_detail-rate_period IS INITIAL.

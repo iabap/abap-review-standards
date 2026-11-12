@@ -11,6 +11,24 @@ Use these defaults when a project has no established style. A project or team fo
 - Separate logical steps with a single blank line where it helps reading. Avoid decorative separators, trailing whitespace, and multiple blank lines that add no structure. Preserve meaningful comments near the code they explain.
 - Formatting must not silently rename identifiers, reorder logic, replace language constructs, change SQL, or alter comments. Treat those as separate refactoring changes requiring their own review.
 
+## FORMAT-DECL-01 Put explicit declarations first in their scope
+
+- Group explicit global declarations in the owning declaration area. In a REPORT, use the declaration area before event blocks or its TOP Include. In a function group or module pool, use its global declaration area or TOP Include. In a class, keep attributes and types in the appropriate visibility section.
+- Group explicit local declarations at the start of their METHOD, FORM, FUNCTION, MODULE or event block. Leave a blank line before executable logic. Retain inline declarations at their use sites, including `LOOP ... INTO DATA(...)` and `SELECT ... INTO @DATA(...)`.
+- Keep assignments, reads and calls in their original execution order. If relocating a declaration would affect name resolution, initial values or behavior, handle the change as a refactor. Preserve the existing scope.
+
+```abap
+FORM collect_rows.
+  DATA lt_result TYPE ty_result_tab.
+  DATA ls_result TYPE ty_result.
+
+  LOOP AT gt_source INTO DATA(ls_source).
+    ls_result = CORRESPONDING #( ls_source ).
+    APPEND ls_result TO lt_result.
+  ENDLOOP.
+ENDFORM.
+```
+
 ## SQL and internal-table blocks
 
 - Separate independent SQL statements with one blank line, including queries within the same TRY/IF. Put SELECT, FROM, FOR ALL ENTRIES, WHERE and INTO clauses on separate lines when present; indent continued predicates consistently rather than crowding multiple clauses onto one line.

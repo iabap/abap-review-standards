@@ -32,6 +32,7 @@ The current user's explicit instructions determine scope and can change prior co
 | EXT-ID-01 | M | External interfaces normalize applicable SAP identifiers on input and remove padding on output per interface-json.md. Preserve meaningful zeros and existing public contracts. |
 | RFC-DATA-01 | D | Prefer an RFC TABLES parameter with a structured DDIC row type for large detail outputs. Verify client compatibility and performance per interface-json.md. |
 | RFC-01 | D | New remotely called interface FMs carry an RFC token under naming.md and omit a redundant Z_/Y_ before an already prefixed source object; existing external names require a migration decision. |
+| FORMAT-DECL-01 | D | Put explicit global and local declarations first in their own declaration areas. Retain inline declarations at their use sites. See formatting.md. |
 | FORMAT-01 | D | formatting.md: separate SQL/table-processing groups with a blank line; a query and preparation of the same result table may remain together. |
 | CONTRACT-01 | D | Define result/message/count semantics and request modes, scaled to the task. |
 | INPUT-01 | D | input-output.md: selection, file and configuration behavior must be designed when those features apply. |

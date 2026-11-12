@@ -11,6 +11,24 @@
 - 逻辑步骤之间需要分隔时使用一个空行。避免无意义的装饰线、行尾空格和连续空行；保留紧邻相关代码、解释原因的注释。
 - 不借“格式化”之名悄悄改名、调整执行顺序、替换语法结构、改 SQL 或修改注释。这类修改属于重构，须单独审查。
 
+## FORMAT-DECL-01 显式声明在各自定义域前置
+
+- 全局声明集中放在所属对象的声明区。REPORT 放在事件块之前或 TOP Include，函数组和模块池放在各自的全局声明区或 TOP Include，类属性和类型放在对应的可见性区段。
+- METHOD、FORM、FUNCTION、MODULE 或事件块的显式局部声明集中放在各自开头，与执行逻辑之间空一行。内联声明留在使用处，例如 `LOOP ... INTO DATA(...)`、`SELECT ... INTO @DATA(...)`。
+- 赋值、取数和调用保留原执行顺序。移动声明若会改变名称解析、初始值或程序行为，按重构处理。变量保持原有作用域。
+
+```abap
+FORM collect_rows.
+  DATA lt_result TYPE ty_result_tab.
+  DATA ls_result TYPE ty_result.
+
+  LOOP AT gt_source INTO DATA(ls_source).
+    ls_result = CORRESPONDING #( ls_source ).
+    APPEND ls_result TO lt_result.
+  ENDLOOP.
+ENDFORM.
+```
+
 ## SQL 与内表处理分块
 
 - 独立 SQL 语句之间至少用一个空行分隔，即使它们在同一个 TRY/IF 中。存在 SELECT、FROM、FOR ALL ENTRIES、WHERE、INTO 等子句时分别换行，连续条件保持一致缩进，不把多个子句挤在一行。
