@@ -8,6 +8,14 @@ Define required/optional parameters, defaults, ranges, cross-field validation an
 
 Normalize screen values into a typed request. A background/interface invocation must supply equivalent semantics without GUI globals or dialogs. Define detail/summary mode and refresh behavior for reports. Distinguish test/dry-run from execution where useful; only label a mode dry-run after proving it avoids business writes and unintended side effects. A mode parameter does not grant execution permission.
 
+## GUI-MSG-01 Keep the current screen on validation failure
+
+For interactive REPORT selection screens, report ALV callbacks and module-pool dynpros, show routine input or business validation errors in the SAP GUI status bar. Keep the current screen, entered values and relevant selection or ALV context. End the failed action before save, posting, commit or navigation. Keep the relevant inputs editable and use a concise Chinese message that names the problem and the next step. Reserve modal dialogs for an explicit user decision or a separate requirement.
+
+Use the message behavior appropriate to the event. On REPORT selection screens, validate in an appropriate `AT SELECTION-SCREEN` event before execution. In module-pool PAI, associate correctable fields with the validation module using `FIELD` or `CHAIN` as appropriate. Use type E in those supported validation contexts. In an ALV callback or other event with different message handling, use the supported status-bar path and explicitly return from the failed action. Error styling alone does not stop processing. For the user's manual acceptance, list an invalid input, the expected message and retained fields, then a successful retry after correction. Follow GUI-TEST-01 for screen confirmation.
+
+[SAP selection-screen messages](https://help.sap.com/docs/SAP_NETWEAVER_731_BW_ABAP/f68e489816e043f1add91d69a6842931/4a43bc0d5a503f04e10000000a421937.html) and [SAP dynpro messages](https://help.sap.com/SAPHELP_SCM700_EHP02/helpdata/EN/4a/43ba685a503f04e10000000a421937/content.htm).
+
 ## Constants and configurable rules
 
 Centralize stable technical literals as appropriately scoped constants. For variable business mappings, thresholds and organizational rules, first inspect the existing approved configuration source. Do not scatter them in branches or create a new configuration table for every value.

@@ -37,6 +37,8 @@ For new remotely invoked interface FMs, include an RFC name token per [naming](r
 
 Read the [Agent execution contract](references/agent-contract.md) ([Chinese](references/zh-CN/agent-contract.md)) first: apply mandatory/default/recommended rule levels, give a short object design, resolve concrete conflicts, and report rule-linked evidence. Use [structural templates](references/implementation-templates.md) ([Chinese](references/zh-CN/implementation-templates.md)) rather than copying the isolated calculation fixture as production architecture.
 
+Mandatory GUI-MSG-01: for REPORT and module-pool validation failures, show a status-bar message, retain the current screen and input, and stop the failed action. See [input/output conventions](references/input-output.md).
+
 For reusable results, business actions or changes to existing contracts, read [results/actions/compatibility](references/business-operations.md) ([Chinese](references/zh-CN/business-operations.md)). For selection parameters, execution modes, configuration or file import/export, read [input/output conventions](references/input-output.md) ([Chinese](references/zh-CN/input-output.md)). Apply only relevant sections and preserve simple existing contracts.
 
 For tables, structures, table types, data elements or domains, read [DDIC modeling](references/ddic-modeling.md) and [naming](references/naming.md). Elementary business fields must have a verified data-element/domain chain; reuse semantically suitable standard/existing objects, otherwise create custom ones. Apply supported composite/reference typing explicitly. New repository objects, fields and FM parameters follow project naming or the documented fallback patterns.
