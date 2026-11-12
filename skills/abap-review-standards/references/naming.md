@@ -16,7 +16,7 @@ Use a short controlled functional area token where useful, and a stable English 
 | Domain | ZDM_<VALUE_SEMANTICS> | ZDM_REQUEST_STATE |
 | Function group | ZFG_<AREA>_<PURPOSE> | ZFG_DEMO_REQUEST |
 | Ordinary function module | Z_<AREA>_<OBJECT>_<ACTION> | Z_DEMO_REQUEST_VALIDATE |
-| Remote interface FM | Z_RFC_<AREA>_<OBJECT>_<ACTION> | Z_RFC_DEMO_REQUEST_SAVE |
+| Remote interface FM | <CUSTOM_OBJECT>_RFC_<ACTION> for an existing custom object name. Otherwise use Z_RFC_<AREA>_<OBJECT>_<ACTION>. | ZR_DEMO_RFC_READ or Z_RFC_DEMO_REQUEST_SAVE |
 | Global class | ZCL_<AREA>_<RESPONSIBILITY> | ZCL_DEMO_REQUEST_SERVICE |
 | Report-specific service | ZCL_<REPORT>_SERVICE | ZCL_ZR_DEMO_LIST_SERVICE |
 | Report type interface (if needed) | ZIF_<REPORT>_TYPES | ZIF_ZR_DEMO_LIST_TYPES |
@@ -27,7 +27,7 @@ Adapt to existing project conventions, including Y or registered namespaces, rat
 
 Name FMs for a stable object and clear action (READ, VALIDATE, CREATE, CANCEL, etc.); distinguish read from mutation. Prefer specific purpose over PROCESS/DATA/TEST. Do not put RFC in a name as a substitute for checking remote enablement or interface compatibility. Function-group include names follow the actual generated/namespace rules; do not invent independent include prefixes.
 
-New FMs intended as remotely invoked interfaces include an explicit RFC token. Preserve the project's established base prefix: for example, a ZFM_ project may use ZFM_<AREA>_RFC_<OBJECT>_<ACTION>, such as ZFM_DEMO_RFC_REQUEST_SAVE. Select one documented placement per project. An HTTP adapter alone does not make a local FM an RFC endpoint; label according to the actual exposed contract. Naming is separate from verified remote enablement, authorization and parameter compatibility. Do not rename an existing externally called FM automatically; plan caller migration or a compatible wrapper only when authorized. Check target name length/collisions before creation.
+New FMs intended as remotely invoked interfaces include an explicit RFC token. When deriving the name from an existing Z/Y object name, reuse that name directly as the default base. For example, use ZR_DEMO_RFC_READ and omit the extra prefix in Z_ZR_DEMO_RFC_READ. An established ZRFC_ convention can use ZRFC_ZR_DEMO_READ, where ZRFC_ identifies the interface and ZR_DEMO preserves the source object name. Preserve the project's established base prefix: for example, a ZFM_ project may use ZFM_<AREA>_RFC_<OBJECT>_<ACTION>, such as ZFM_DEMO_RFC_REQUEST_SAVE. Select one documented placement per project. An HTTP adapter alone does not make a local FM an RFC endpoint; label according to the actual exposed contract. Naming is separate from verified remote enablement, authorization and parameter compatibility. Do not rename an existing externally called FM automatically; plan caller migration or a compatible wrapper only when authorized. Check target name length/collisions before creation.
 
 ## Fields and type names
 
