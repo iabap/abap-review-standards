@@ -54,6 +54,14 @@ Schedule a weekly check **outside MCP startup**, for example in Windows Task Sch
 
 For global npm, the update command after review is `npm install -g arc-1@<new-reviewed-version>`; verify with `arc1 --version`. For `npx`, change each pinned version in the MCP client config. For a release executable, download and verify `SHA256SUMS.txt`, stop users of the old executable, replace the stable path, and retain the old binary for rollback. Docker uses a pinned image tag. Do not let a background update silently change the SAP destination or enable write/SQL gates. A separate weekly standards-maintenance task may review this guide against ARC-1 releases; it does not replace the local ARC-1 software updater.
 
+### ARC-1 1.11.0 checks
+
+- Prioritize the upgrade for the diagnostics security fix. For XSUAA deployments, upgrade every instance before resuming OAuth traffic and plan one fresh MCP sign-in per user. Refresh the MCP tool list after upgrading.
+- When the running schema exposes it, `SAPRead(type="SRVB", include="service_info")` reports publication state, OData versions, URL and entity sets. Verify availability on the selected SAP backend.
+- For an authorized `TABL` edit, read with `format="editable"` and pass the returned hash as `expectedSourceHash` when the schema supports it. Review permissions for `edit_content` separately from `update`.
+
+Source: [ARC-1 release notes](https://docs.arc-1-mcp.com/release-notes/).
+
 ### ARC-1 1.10.x checks
 
 - When upgrading to 1.10.0 or later from an older version, refresh the MCP tool list. For HTTP deployments, check that the client or proxy sends uncompressed JSON for MCP POSTs. Compressed requests can return HTTP 415. See the [1.10.0 release notes](https://github.com/arc-mcp/arc-1/releases/tag/v1.10.0).

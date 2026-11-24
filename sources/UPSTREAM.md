@@ -1,5 +1,7 @@
 # Reviewed upstream sources
 
+ARC-1 1.11.0 checked 2026-11-24 against the [release notes](https://docs.arc-1-mcp.com/release-notes/), tool reference and updating guide. The bilingual connector guide covers the diagnostics security fix, XSUAA migration, service-binding metadata and DDIC edit preconditions. Target SAP behavior was not tested.
+
 ARC-1 1.10.x reviewed 2026-11-10 against the [release notes](https://docs.arc-1-mcp.com/release-notes/), [tool reference](https://docs.arc-1-mcp.com/tools/), [updating guide](https://docs.arc-1-mcp.com/updating/), and [local setup](https://docs.arc-1-mcp.com/local-development/). The connector guide records versioned HTTP, signature, include search, and text-pool checks. SAP target behavior was not tested.
 
 Function-group runbook checked 2026-11-03 against [ARC-1 tools](https://docs.arc-1-mcp.com/tools/): FUGR container creation before FUNC, package inheritance and create-time processingType. Minimal-request/readback/retry gates are local execution guidance; no target SAP create was performed for this review.

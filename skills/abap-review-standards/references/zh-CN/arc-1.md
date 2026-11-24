@@ -37,6 +37,14 @@
 
 全局 npm 安装审核后的命令是 `npm install -g arc-1@<新审核版本>`，之后检查 `arc1 --version`；npx 需逐个修改配置中的固定版本；单文件程序需下载并核对 `SHA256SUMS.txt`，停用旧进程后替换稳定路径，保留旧文件供回退；Docker 应固定镜像标签。后台任务不得默默切换 SAP 目标或打开写入/SQL 权限。另一个每周规范维护任务可以检查本指南是否过时，但不能代替本机 ARC-1 软件更新任务。
 
+### ARC-1 1.11.0 核对事项
+
+- 优先升级以获得诊断功能的安全修复。XSUAA 部署应先升级全部实例，再恢复 OAuth 流量，并为每位用户安排一次 MCP 重新登录。升级后刷新 MCP 工具列表。
+- 当前工具支持时，`SAPRead(type="SRVB", include="service_info")` 可返回发布状态、OData 版本、URL 和实体集。仍需在所选 SAP 后端核实可用性。
+- 经授权修改 `TABL` 时，若当前工具支持，先以 `format="editable"` 读取，再将返回的哈希作为 `expectedSourceHash` 传入。分别检查 `edit_content` 和 `update` 的权限。
+
+来源见 [ARC-1 发行说明](https://docs.arc-1-mcp.com/release-notes/)。
+
 ### ARC-1 1.10.x 核对事项
 
 - 从旧版本升级到 1.10.0 或更高版本后，刷新 MCP 工具列表。HTTP 部署应核对客户端或代理是否以未压缩的 JSON 发送 MCP POST。压缩请求可能返回 HTTP 415。参见 [1.10.0 发行说明](https://github.com/arc-mcp/arc-1/releases/tag/v1.10.0)。
