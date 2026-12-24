@@ -1,5 +1,7 @@
 # Reviewed upstream sources
 
+ARC-1 1.13.2 checked 2026-12-24 against the [release notes](https://docs.arc-1-mcp.com/release-notes/), tool reference and updating guide. Recorded the 1.13.2 read-call denial-of-service fix and safer method edits, plus 1.13.0 function-module/message editing and SAP_BASIS 756+ transport attributes. Reviewed 1.12.0 proxy, CDS blocklist and write-preview behavior. Target SAP behavior was not tested.
+
 ARC-1 1.11.0 checked 2026-11-24 against the [release notes](https://docs.arc-1-mcp.com/release-notes/), tool reference and updating guide. The bilingual connector guide covers the diagnostics security fix, XSUAA migration, service-binding metadata and DDIC edit preconditions. Target SAP behavior was not tested.
 
 ARC-1 1.10.x reviewed 2026-11-10 against the [release notes](https://docs.arc-1-mcp.com/release-notes/), [tool reference](https://docs.arc-1-mcp.com/tools/), [updating guide](https://docs.arc-1-mcp.com/updating/), and [local setup](https://docs.arc-1-mcp.com/local-development/). The connector guide records versioned HTTP, signature, include search, and text-pool checks. SAP target behavior was not tested.

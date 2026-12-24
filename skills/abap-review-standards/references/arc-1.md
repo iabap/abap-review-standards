@@ -1,7 +1,7 @@
 # ARC-1 connector guide (optional)
 
 For installation or adding a connection, start with [quick setup](arc-1-setup.md). The sections below are for on-demand management and troubleshooting.
-Use this guide only when an agent connects to SAP through ARC-1. The [capability comparison](arc-1-capabilities.md) ([Chinese](zh-CN/arc-1-capabilities.md)) is a human-readable snapshot, not an Agent tool-selection rule. The core ABAP rules work with ADT, SAP GUI, other approved MCP servers, or manual evidence. ARC-1 commands and tool names can change: when upgrading or troubleshooting, check the [release notes](https://docs.arc-1-mcp.com/release-notes/), [local setup](https://docs.arc-1-mcp.com/local-development/), [updating](https://docs.arc-1-mcp.com/updating/), and [tool reference](https://docs.arc-1-mcp.com/tools/) for the installed version. This guide was reviewed against ARC-1 1.9.0 documentation on 2026-10-26; it does not certify a particular SAP release.
+Use this guide only when an agent connects to SAP through ARC-1. The [capability comparison](arc-1-capabilities.md) ([Chinese](zh-CN/arc-1-capabilities.md)) is a human-readable snapshot, not an Agent tool-selection rule. The core ABAP rules work with ADT, SAP GUI, other approved MCP servers, or manual evidence. ARC-1 commands and tool names can change: when upgrading or troubleshooting, check the [release notes](https://docs.arc-1-mcp.com/release-notes/), [local setup](https://docs.arc-1-mcp.com/local-development/), [updating](https://docs.arc-1-mcp.com/updating/), and [tool reference](https://docs.arc-1-mcp.com/tools/) for the installed version. This guide was reviewed against ARC-1 1.13.2 documentation on 2026-12-24; it does not certify a particular SAP release.
 
 ## Install and identify the running version
 
@@ -53,6 +53,19 @@ Before creating or changing code, recheck the selected entry's effective local d
 Schedule a weekly check **outside MCP startup**, for example in Windows Task Scheduler, cron, or an agent automation. The task should: (1) record the version actually used by every named entry and compare it with the official release notes; (2) back up the MCP client config, launchers, and auth/safety settings without publishing their contents; (3) record SHA-256 hashes of connection configuration and launchers; (4) install or stage a **reviewed, exact** ARC-1 version for the relevant install method; (5) restart at a controlled time and verify every named connection with a read-only metadata/object call; (6) compare target identity, client, auth mode, and safety flags with the pre-update record; (7) roll back the binary/config if checks fail and notify the operator. Serialize updates if clients share one executable. Never copy credentials to a repository or print them in job logs.
 
 For global npm, the update command after review is `npm install -g arc-1@<new-reviewed-version>`; verify with `arc1 --version`. For `npx`, change each pinned version in the MCP client config. For a release executable, download and verify `SHA256SUMS.txt`, stop users of the old executable, replace the stable path, and retain the old binary for rollback. Docker uses a pinned image tag. Do not let a background update silently change the SAP destination or enable write/SQL gates. A separate weekly standards-maintenance task may review this guide against ARC-1 releases; it does not replace the local ARC-1 software updater.
+
+### ARC-1 1.13.2 checks
+
+- Upgrade to 1.13.2 for the security fix: a single `SAPLint`, `SAPContext` or `grep` call with read access could previously block or crash the server for all users. No new configuration is required. Review the stricter per-call lint/grep limits; configure rules in `SAP_ABAPLINT_CONFIG` when needed. A source rejected by lint complexity checks may be saved with `lintBeforeWrite=false` only when the change is otherwise reviewed and authorized.
+- `edit_method` now refuses edits when it cannot identify every method in local classes, AMDP, or unfinished source. Qualify the method name (for example `lcl_a~run`) or use a reviewed full-source update; inspect the exact diff and read back after any write.
+- Principal-propagation calls are faster, but a deleted BTP user's token may continue working until expiry when automatic shadow users are disabled. Immediate revocation requires locking the SAP user and ending sessions.
+- ARC-1 1.13.0 adds single-target on-premise function-module edits and message translations, plus transport-attribute tools requiring transport-write permission and SAP_BASIS 756+. Refresh tools after upgrade; check the running schema and target release before relying on any new operation.
+
+### ARC-1 1.12.0 checks
+
+- If the server uses `HTTP_PROXY`/`HTTPS_PROXY`, check that `SAP_URL` has an `http://` or `https://` scheme and that `NO_PROXY` includes SAP when direct access is intended. Test configured CDS reads before upgrading where `SAP_BLOCKED_DATA_SOURCES` is enabled.
+- `SAPWrite` source and method edits can support a `dryRun` preview on eligible targets, but preview is not authorization to write and may bypass write/package gates. Do not invoke preview unless the user requested a preview and the tool's current policy allows it. A real write must still be explicitly authorized and follow the normal preconditions.
+- New readable object types and operations remain conditional on ARC-1 tool version and backend support. Confirm them from the active tool schema and target system.
 
 ### ARC-1 1.11.0 checks
 
